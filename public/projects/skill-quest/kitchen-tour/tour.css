@@ -61,3 +61,4 @@
 .kt-k{font-family:var(--text)}
 .kt-here{width:22%;max-width:132px}
 .kt-here b{position:absolute;left:0;right:0;bottom:0;padding:2px 4px;background:rgba(21,20,17,.72);color:#fff;font:600 10px/1.3 var(--text);text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}

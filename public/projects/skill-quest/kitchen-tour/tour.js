@@ -36,7 +36,7 @@
       words: ["Context window", "Token"] },
     { img: 3, part: "chef", title: "The chef is the model",
       alt: "The chef places one small piece at a time in a growing row on a plate, pausing with a hand on her chin to choose the next.",
-      text: "The chef writes the answer one small piece at a time, each time picking what most likely comes next. On a hard order it can stop and think first.",
+      text: "Like plating bite by bite, the chef writes your note one small piece at a time, each time picking what most likely comes next. On a hard order it can stop and think first.",
       words: ["Model", "LLM", "Thinking"],
       breaks: "A real chef knows facts. The model predicts words, so it can sound sure and still be wrong." },
     { img: 4, part: "tools", title: "The tools rack is tool use",
@@ -54,11 +54,11 @@
       text: "For a big job, the head chef plans the steps, hands parts to helpers, checks their work and keeps going until it's done. Each helper gets their own small counter.",
       words: ["Agent", "Subagent", "Orchestrator"] },
     { img: 7, part: "inspector", title: "The inspector runs evals",
-      alt: "An inspector tastes one of four identical plates and ticks a clipboard checklist while the chef waits.",
-      text: "Before you trust the kitchen with real customers, test it: the same orders, scored the same way, every time you change something.",
+      alt: "An inspector tastes one of four identical plates, clipboard in hand, while the chef waits.",
+      text: "Like tasting every dish before opening night: before you trust the kitchen with real customers, run the same test orders, scored the same way, every time you change something.",
       words: ["Eval", "Grader", "Success criteria"] },
     { img: 8, part: "plate", title: "The plate is the answer",
-      alt: "The chef serves a handwritten thank-you card on a plate; the customer reads it closely, pen ready to fix a detail.",
+      alt: "The chef slides a plate across the window; the customer reads the handwritten thank-you card closely, pen ready to fix a detail.",
       text: "Your thank-you note comes back. Read it before you send it: check names, numbers and quotes. A confident answer can still be made up.",
       words: ["Hallucination", "Citations"],
       breaks: "Made-up facts look exactly like real ones. That's why you check." },
@@ -83,9 +83,9 @@
         '<div class="kt-pins" id="ktPins"></div>' +
         '<div class="kt-here" id="ktHere" hidden><img src="' + IMG + 'scene-00.jpg" alt=""><i id="ktHereDot"></i><b id="ktHereLbl"></b></div>' +
       "</div>" +
-      '<div class="kt-side" id="ktSide" aria-live="polite"></div>' +
+      '<div class="kt-side" id="ktSide"></div>' +
     "</div>" +
-    '<p class="kt-credit">Illustrations made with AI for AI Made EZ.</p>';
+    '<p class="kt-credit">Illustrations made with AI.</p><p class="sr" id="ktSay" aria-live="polite"></p>';
   var frame = document.getElementById("ktFrame"), img = document.getElementById("ktImg"), pins = document.getElementById("ktPins"), side = document.getElementById("ktSide");
   var here = document.getElementById("ktHere"), hereDot = document.getElementById("ktHereDot"), hereLbl = document.getElementById("ktHereLbl");
   var ALT0 = img.alt;
@@ -98,16 +98,24 @@
   function legend() {
     return '<ol class="kt-legend">' + PARTS.map(function (p, i) { return '<li><button type="button" data-p="' + p.id + '"><b>' + (i + 1) + "</b> " + esc(p.part) + " <span>= " + esc(p.word) + "</span></button></li>"; }).join("") + "</ol>";
   }
+  var want = null, swapT = null;
   function swap(n, cb) {
     var src = IMG + "scene-" + ("0" + n).slice(-2) + ".jpg";
-    if (img.getAttribute("src") === src) { cb && cb(); return; }
+    want = src;
+    if (img.getAttribute("src") === src && !swapT) { frame.classList.remove("fade"); cb && cb(); return; }
     if (reduce) { img.src = src; cb && cb(); return; }
-    frame.classList.add("fade");
-    setTimeout(function () { img.src = src; img.onload = function () { frame.classList.remove("fade"); }; cb && cb(); }, 160);
+    frame.classList.add("fade"); clearTimeout(swapT);
+    swapT = setTimeout(function () {
+      swapT = null; var s2 = want;
+      if (img.getAttribute("src") === s2) { frame.classList.remove("fade"); return; }
+      img.onload = function () { if (img.getAttribute("src") === want) frame.classList.remove("fade"); };
+      img.src = s2;
+    }, 160);
+    cb && cb();
   }
   function overview() {
     step = -1; swap(0); img.alt = ALT0; frame.classList.add("map"); drawPins("tour"); here.hidden = true;
-    side.innerHTML = '<div class="kt-nav"><button type="button" class="btn" data-go="0">Take the tour: 8 parts, 2 minutes</button></div><div class="kt-pop" id="ktPop" hidden></div>' +
+    side.innerHTML = '<div class="kt-nav"><button type="button" class="btn" data-go="0">Take the 2-minute tour</button></div><div class="kt-pop" id="ktPop" hidden></div>' +
       '<p class="kt-k" style="margin-top:14px">Each part is a real AI word</p>' + legend();
   }
   function showPart(id) {
@@ -130,6 +138,7 @@
     var hx = s.here ? s.here[0] : p.x, hy = s.here ? s.here[1] : p.y;
     here.hidden = false; hereDot.style.left = hx + "%"; hereDot.style.top = hy + "%"; hereLbl.textContent = p.part;
     img.alt = s.alt || "";
+    var say = document.getElementById("ktSay"); if (say) say.textContent = "Step " + (n + 1) + " of " + STEPS.length + ": " + s.title + ". " + s.text;
     side.innerHTML = '<p class="kt-k">Step ' + (n + 1) + " of " + STEPS.length + "</p><h2>" + esc(s.title) + '</h2><p class="kt-t">' + esc(s.text) + "</p>" +
       (s.breaks ? '<p class="kt-break"><b>Not quite like a kitchen:</b> ' + esc(s.breaks) + "</p>" : "") +
       '<p class="kt-wl">Words you’ll hear</p><div class="kt-words">' + s.words.filter(function (w) { return M && M.get(w); }).map(function (w) { return '<button type="button" class="kt-w" data-w="' + esc(w) + '">' + esc(w) + "</button>"; }).join("") + '</div><div class="kt-def" id="ktDef" hidden></div>' +
@@ -156,14 +165,14 @@
       setTimeout(function () { chk++; if (chk < CHECK.length) askCheck(); else done(); }, reduce ? 900 : 1500);
     } else {
       if (!chkTries) missed.push(c.a); chkTries++; btn.classList.add("no"); setTimeout(function () { btn.classList.remove("no"); }, 600);
-      fb.innerHTML = "That's " + esc(p.part.toLowerCase()) + " (" + esc(p.word) + "). " + (chkTries > 1 ? "Look for " + esc(BY[c.a].part.toLowerCase()) + "." : "Try another part.");
+      fb.innerHTML = "That's " + esc(p.part.toLowerCase()) + " (" + esc(p.word) + "): " + esc(p.line.charAt(0).toLowerCase() + p.line.slice(1)) + " " + (chkTries > 1 ? "Look for " + esc(BY[c.a].part.toLowerCase()) + "." : "Try another part.");
     }
   }
   function done() {
     pins.querySelectorAll(".kt-pin").forEach(function (b) { b.classList.add("on"); });
     if (window.SQSound) window.SQSound.play("win");
     side.innerHTML = '<p class="kt-k">Tour done</p><h2>' + (chkRight === CHECK.length ? CHECK.length + " of " + CHECK.length + ". You know the kitchen." : chkRight + " of " + CHECK.length + " on the first tap.") + '</h2>' + (missed.length ? '<p class="kt-t">Worth another look: ' + missed.map(function (id) { var i = PARTS.indexOf(BY[id]); return '<button type="button" class="kt-w" data-go="' + i + '">' + esc(BY[id].part) + "</button>"; }).join(" ") + "</p>" : "") + '<p class="kt-t">Now make the words stick: a 2-minute game that brings back the ones you miss.</p>' +
-      '<div class="kt-nav col"><a class="btn" href="/projects/skill-quest/the-pass/">Play The Pass</a><button type="button" class="btn ghost" data-go="-1">Back to the kitchen</button><a class="kt-link" href="#kfold" onclick="var d=document.getElementById(\'kfold\');if(d)d.open=true">See all 52 words ↓</a></div>';
+      '<div class="kt-nav col"><a class="btn" href="/projects/skill-quest/the-pass/">Play The Pass</a><button type="button" class="btn ghost" data-go="-1">Back to the kitchen</button></div>';
   }
 
   root.addEventListener("click", function (e) {
@@ -182,6 +191,7 @@
   });
   document.addEventListener("keydown", function (e) {
     if (step < 0 || step >= STEPS.length || /input|textarea|select/i.test((document.activeElement || {}).tagName || "")) return;
+    var rr = root.getBoundingClientRect(); if (rr.bottom < 80 || rr.top > window.innerHeight - 80) return;
     if (e.key === "ArrowRight") go(step + 1); else if (e.key === "ArrowLeft") go(step - 1);
   });
   /* swipe on the picture to move through the steps */
