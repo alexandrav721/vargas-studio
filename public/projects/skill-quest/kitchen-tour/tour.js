@@ -98,7 +98,7 @@
     pins.innerHTML = PARTS.map(function (p, i) {
       var part = p.part.replace(/^The /, ""); part = part.charAt(0).toUpperCase() + part.slice(1);
       return '<button type="button" class="kt-pin kt-tag a-' + (p.al || "c") + '" data-p="' + p.id + '" style="left:' + (p.lx != null ? p.lx : p.x) + "%;top:" + (p.ly != null ? p.ly : p.y) + '%" aria-label="' + esc(mode === "check" ? (i + 1) + ". " + p.part : p.part + ": " + p.word) + '">' +
-        "<span>" + (i + 1) + '</span><em><b>' + esc(part) + "</b>" + (mode === "check" ? "" : '<i>' + esc(p.word) + "</i>" + (DEEP[p.id] && DEEP[p.id].tag ? '<u>' + esc(DEEP[p.id].tag) + "</u>" : "")) + "</em></button>";
+        "<span>" + (i + 1) + "</span>" + (mode === "check" ? "" : "<em><b>" + esc(part) + "</b><i>" + esc(p.word) + "</i>" + (DEEP[p.id] && DEEP[p.id].tag ? "<u>" + esc(DEEP[p.id].tag) + "</u>" : "") + "</em>") + "</button>";
     }).join("");
   }
   function legend() {
@@ -128,23 +128,26 @@
   function slug(t) { return t.toLowerCase().replace(/[^a-z0-9]+/g, "-"); }
   function showPart(id, soft) {
     var p = BY[id], pop = document.getElementById("ktPop"); if (!p || !pop) return;
-    if (pop.dataset.p === id && !soft) return;
+    if (pop.dataset.p === id) return;
     pop.dataset.p = id; pop.classList.remove("kt-intro");
     pins.querySelectorAll(".kt-pin").forEach(function (b) { b.classList.toggle("on", b.dataset.p === id); });
     var d = DEEP[id] || {}, gw = id === "plate" ? "Hallucination" : p.word, w = M && M.get(gw), i = PARTS.indexOf(p);
-    var more = (d.more || []).map(function (r) { return '<li><a href="' + esc(r[1]) + '"' + (/^https?:/.test(r[1]) ? ' target="_blank" rel="noopener"' : "") + "><b>" + esc(r[0]) + (/^https?:/.test(r[1]) ? ' <small aria-label="opens another site">↗</small>' : "") + "</b>" + (r[2] ? "<span>" + esc(r[2]) + "</span>" : "") + "</a></li>"; }).join("");
+    function kind(u) { if (!/^https?:/.test(u)) return "Free · on this site"; if (/youtube/.test(u)) return "Free · short video"; if (/github\.com|skilljar|huggingface\.co\/learn/.test(u)) return "Free course"; if (/platform\.claude\.com|modelcontextprotocol/.test(u)) return "Free · technical docs"; return "Free · article"; }
+    var more = (d.more || []).map(function (r) { var ext = /^https?:/.test(r[1]); return '<li><a href="' + esc(r[1]) + '"' + (ext ? ' target="_blank" rel="noopener"' : "") + "><em>" + kind(r[1]) + "</em><b>" + esc(r[0]) + (ext ? ' <small aria-label="opens another site">↗</small>' : "") + "</b>" + (r[2] ? "<span>" + esc(r[2]) + "</span>" : "") + "</a></li>"; }).join("");
     pop.innerHTML = '<div class="kt-ph"><span class="kt-n">' + (i + 1) + '</span><div><p class="kt-k">' + esc(p.part) + "</p><h3>" + esc(p.word) + "</h3></div></div>" +
       "<p>" + esc(d.explain || p.line) + "</p>" +
-      (w && w[3] ? '<p class="kt-not"><b>Not:</b> ' + esc(w[3].replace(/^not /i, "")) + "</p>" : "") +
+      (w && w[3] && !d.noNot ? '<p class="kt-not"><b>Not:</b> ' + esc(w[3].replace(/^not /i, "")) + "</p>" : "") +
       (d.tryit ? '<div class="kt-try"><p class="kt-k">Try it in 5 minutes</p><p>' + esc(d.tryit) + "</p></div>" : "") +
       (d.next ? '<div class="kt-next"><p class="kt-k">What to do next</p><ol>' + d.next.map(function (x) { return "<li>" + esc(x) + "</li>"; }).join("") + "</ol></div>" : "") +
       '<div class="kt-more"><p class="kt-k">Go deeper</p><ul>' + more +
       (w ? '<li><a href="' + GLOSS + slug(gw) + '"><b>' + esc(gw) + ' in Plain words</b><span>The full definition, plus the technical one</span></a></li>' : "") + "</ul></div>" +
-      '<div class="kt-nav"><button type="button" class="btn ghost" data-go="' + i + '">See it in the tour</button></div>';
+      '<div class="kt-nav">' + (i < PARTS.length - 1 ? '<button type="button" class="btn" data-part="' + PARTS[i + 1].id + '">Next part: ' + esc(PARTS[i + 1].part.replace(/^The /, "")) + " →</button>" : '<button type="button" class="btn" data-go="0">Take the tour</button>') +
+      '<button type="button" class="btn ghost" data-top="1">↑ Back to the picture</button></div>';
     pop.hidden = false;
     if (!reduce) { pop.classList.remove("in"); void pop.offsetWidth; pop.classList.add("in"); }
-    if (window.innerWidth < 900) pop.scrollIntoView({ block: "nearest", behavior: reduce ? "auto" : "smooth" });
+    if (window.innerWidth < 900 && !soft) window.scrollTo({ top: pop.getBoundingClientRect().top + window.scrollY - stickyTop() - 8, behavior: reduce ? "auto" : "smooth" });
   }
+  function stickyTop() { var t = 0; document.querySelectorAll(".top, .smez-bar, .site-bar").forEach(function (el) { var cs = getComputedStyle(el); if (cs.position === "sticky" || cs.position === "fixed") t += el.offsetHeight; }); return t; }
   function go(n) {
     if (n < 0) return overview();
     if (n >= STEPS.length) return check();
@@ -193,6 +196,8 @@
 
   root.addEventListener("click", function (e) {
     var g = e.target.closest("[data-go]"); if (g) { go(+g.dataset.go); if (window.innerWidth < 900) { var top = 0; document.querySelectorAll(".top, .smez-bar, .site-bar").forEach(function (el) { var cs = getComputedStyle(el); if (cs.position === "sticky" || cs.position === "fixed") top += el.offsetHeight; }); window.scrollTo({ top: root.getBoundingClientRect().top + window.scrollY - top - 8, behavior: reduce ? "auto" : "smooth" }); } return; }
+    var np = e.target.closest("[data-part]"); if (np) { var pop0 = document.getElementById("ktPop"); if (pop0) pop0.dataset.p = ""; showPart(np.dataset.part); return; }
+    if (e.target.closest("[data-top]")) { window.scrollTo({ top: root.getBoundingClientRect().top + window.scrollY - stickyTop() - 8, behavior: reduce ? "auto" : "smooth" }); return; }
     var pin = e.target.closest("[data-p]");
     if (pin) { if (step === STEPS.length) answer(pin.dataset.p); else showPart(pin.dataset.p); return; }
     var w = e.target.closest(".kt-w");
@@ -206,7 +211,9 @@
     }
   });
   if (window.matchMedia && matchMedia("(hover: hover) and (pointer: fine)").matches) {
-    root.addEventListener("mouseover", function (e) { var t = e.target.closest(".kt-tag"); if (t && step < 0) showPart(t.dataset.p, true); });
+    var hovT = null;
+    root.addEventListener("mouseover", function (e) { var t = e.target.closest(".kt-tag"); if (!t || step >= 0) return; clearTimeout(hovT); hovT = setTimeout(function () { showPart(t.dataset.p, true); }, 150); });
+    root.addEventListener("mouseout", function (e) { if (e.target.closest(".kt-tag")) clearTimeout(hovT); });
   }
   document.addEventListener("keydown", function (e) {
     if (step < 0 || step >= STEPS.length || /input|textarea|select/i.test((document.activeElement || {}).tagName || "")) return;

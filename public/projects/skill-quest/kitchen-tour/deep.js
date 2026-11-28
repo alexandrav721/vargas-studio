@@ -5,7 +5,7 @@
   window.EZ_DEEP = {
     order: {
       tag: "what you ask",
-      explain: "The prompt is everything you send: your words plus anything you attach, like an example or a file. When the answer comes back wrong, change the order and send it again.",
+      explain: "The prompt is everything you send: your words plus anything you attach, like an example or a file. When the answer comes back wrong, add the missing detail to your prompt and send it again.",
       tryit: "Ask for “a birthday message for my sister” and copy the result. Ask again with her age, one inside joke, and “two sentences, warm, no exclamation marks.” Compare the two.",
       more: [
         ["Lesson: Placing your order", S + "school/lesson-2.html", "Our 7-screen lesson, with your first real order"],
@@ -16,6 +16,7 @@
     },
     counter: {
       tag: "all it can see",
+      noNot: true,
       explain: "The counter holds everything the AI can see right now: your order, the chat so far, and its reply, measured in small pieces of words called tokens. A new chat starts with an empty counter, so it doesn't remember your last chat unless memory or a Project puts notes back.",
       tryit: "Paste a long article and ask about a detail from its first paragraph. Then open a new chat and ask “What was that article about?” It can't say.",
       more: [
@@ -50,7 +51,7 @@
     pantry: {
       tag: "finds your facts",
       explain: "The pantry holds your own documents. RAG (retrieval-augmented generation) means the AI first finds the right pages, then answers from them. Nothing is learned or trained: the pages are simply put on the counter.",
-      tryit: "Make a Claude Project (or a custom GPT) with one of your documents, like a lease or a manual. Ask 3 questions only it can answer and ask for the line it used. Then ask something it doesn't cover.",
+      tryit: "Add a few of your own documents to a Claude Project (or a custom GPT), like a lease and a manual. Ask 3 questions only they can answer, and ask for the line it used. With lots of files, Projects search them first: that search is RAG.",
       more: [
         ["Lesson: Your own station", S + "school/lesson-5.html", "Set up a Project with your files"],
         ["Lesson: The recipe binder (RAG)", S + "school/kitchen/lesson-6.html", "RAG, embeddings and citations"],
@@ -60,7 +61,7 @@
     },
     brigade: {
       tag: "do whole jobs",
-      explain: "An agent is AI that picks its own next steps and keeps using tools until the job is done. Most everyday tasks don't need one; one good order is often enough. Use agents for long, many-step jobs, and check in on them.",
+      explain: "An agent is AI that picks its own next steps and keeps using tools until the job is done, like the head chef running the kitchen. For big jobs it can hand pieces to helpers (subagents). Most everyday tasks don't need one; one good order is often enough.",
       tryit: "Give Claude's Research mode (or ChatGPT's agent mode, if your plan has it) a multi-step job: “Find 3 kid-friendly weekend activities near me under $30, with addresses and hours.” Watch its steps, then check 2 sources.",
       more: [
         ["Lesson: The head chef (agents)", S + "school/kitchen/lesson-7.html", "Agent, agent loop, human in the loop"],
@@ -72,8 +73,8 @@
     inspector: {
       tag: "tests every change",
       explain: "An eval is a fixed set of test questions, scored the same way every time you change something. Change your prompt, rerun the tests, and you know whether the change helped or hurt.",
-      tryit: "Write 5 test questions for something you use AI for, each with the answer you expect (include one tricky one). Run your prompt on all 5, mark pass or fail. Change one thing, rerun, compare.",
-      next: ["Write down what “good” means first: right facts, right length, right tone.", "Grow the set to 20+ questions, using real cases that went wrong.", "Let a second AI grade answers against a written checklist, and spot-check its grades yourself."],
+      tryit: "First write what “good” means: right facts, right length, right tone. Then write 3 test questions with the answer you expect (one tricky). Run your prompt on all 3, mark pass or fail. Change one thing, rerun, compare.",
+      next: ["Grow the set to 20+ questions, using real cases that went wrong.", "Let a second AI grade answers against your written checklist, and spot-check its grades yourself.", "Rerun the whole set every time you change your prompt, model or files."],
       more: [
         ["Lesson: Taste tests", S + "school/kitchen/lesson-9.html", "Test sets, graders and LLM-as-judge"],
         ["Lesson: Write your recipe card", S + "school/lesson-8.html", "Write a skill and taste-test it"],
