@@ -18,7 +18,7 @@
     { id: "pantry", name: "The pantry", sub: "What it can look up", hue: "#6B5B95",
       icon: '<rect x="4" y="3" width="16" height="18" rx="1"/><path d="M4 9h16M4 15h16M9 6h2M13 12h2M8 18h3"/>',
       words: ["RAG", "Chunking", "Embeddings", "Citations", "Fine-tuning"] },
-    { id: "brigade", name: "The brigade", sub: "AI that works in steps", hue: "#2F5D9E",
+    { id: "brigade", name: "The helpers", sub: "AI that works in steps", hue: "#2F5D9E",
       icon: '<circle cx="8" cy="8" r="3"/><circle cx="16" cy="8" r="3"/><path d="M3 20a5 5 0 0 1 10 0M11 20a5 5 0 0 1 10 0"/>',
       words: ["Agent", "Agent loop", "Workflow", "Subagent", "Orchestrator", "Human in the loop", "Skill"] },
     { id: "door", name: "Front door", sub: "Where you reach it", hue: "#8A6D3B",

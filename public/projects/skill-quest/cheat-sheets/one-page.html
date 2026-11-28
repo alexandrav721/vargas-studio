@@ -7,16 +7,17 @@
 <!-- og:start -->
 <link rel="canonical" href="https://vargas-studio.pages.dev/projects/skill-quest/cheat-sheets/one-page">
 <meta property="og:type" content="website"><meta property="og:site_name" content="AI Made EZ">
-<meta property="og:title" content="AI cheat sheet · AI Made EZ"><meta property="og:description" content="Every AI word on one map: tap a word to see what it means in plain English. Plus the 6 boxes and 5 follow-up lines. Free and printable.">
+<meta property="og:title" content="AI cheat sheet · AI Made EZ"><meta property="og:description" content="AI explained as a kitchen: tap the chef, the counter, the pantry. A 2-minute illustrated tour, every AI word on one map, and how to ask. Free.">
 <meta property="og:url" content="https://vargas-studio.pages.dev/projects/skill-quest/cheat-sheets/one-page"><meta property="og:image" content="https://vargas-studio.pages.dev/projects/skill-quest/og/templates.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <!-- og:end -->
-<meta name="description" content="Every AI word on one map: tap a word to see what it means in plain English. Plus the 6 boxes and 5 follow-up lines. Free and printable.">
+<meta name="description" content="AI explained as a kitchen: tap the chef, the counter, the pantry. A 2-minute illustrated tour, every AI word on one map, and how to ask. Free.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=Schibsted+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../school/school.css">
 <link rel="stylesheet" href="../school/kitchen/map.css">
+<link rel="stylesheet" href="../kitchen-tour/tour.css">
 <style>
 main{max-width:1100px}
 .lead{margin:4px 0 0;font-size:1.05rem}
@@ -37,14 +38,14 @@ main{max-width:1100px}
 </head>
 <body>
 <header class="top">
-  <a class="logo" href="./">Templates</a>
+  <a class="logo" href="./">← Templates</a>
   <div class="tools"><a class="chip give" href="../school/support.html" aria-label="Keep it free">♥<span class="gt"> Keep it free</span></a></div>
 </header>
 <main>
-  <p class="label">AI Made EZ · cheat sheet</p>
-  <h1>AI, on one page.</h1>
-  <p class="muted lead">Every AI word, where it lives in the kitchen. Tap one to see what it means.</p>
-  <div id="kmap"></div>
+  <h1>AI is a kitchen.</h1>
+  <p class="muted lead">Tap any part, or take the 2-minute tour.</p>
+  <section id="tour" aria-label="The AI kitchen tour"></section>
+  <details id="kfold"><summary>See all 52 words, by station</summary><div id="kmap"></div></details>
   <h2 class="sh2">How to ask</h2>
   <div class="btns"><button class="btn" type="button" onclick="window.print()">Print it</button><a class="btn ghost" href="./">All templates</a></div>
   <div class="sheet">
@@ -60,6 +61,7 @@ main{max-width:1100px}
 <script src="../school/kitchen/mem.js"></script>
 <script src="../school/kitchen/map.js"></script>
 <script src="../school/kitchen/mapview.js"></script>
+<script src="../kitchen-tour/tour.js"></script>
 <script src="templates.js"></script>
 <script>
 (function () {
