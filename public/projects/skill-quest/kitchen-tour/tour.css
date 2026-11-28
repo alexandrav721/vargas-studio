@@ -1,0 +1,59 @@
+/* The kitchen tour. Builds on school.css tokens. One display face (Bricolage), one text face (Schibsted). */
+#tour{margin:18px 0 8px}
+.kt-stage{display:grid;gap:14px;align-items:start}
+@media (min-width:900px){.kt-stage{grid-template-columns:minmax(0,1.55fr) minmax(300px,1fr);gap:22px}}
+.kt-frame{position:relative;border-radius:16px;overflow:hidden;border:2px solid var(--ink);background:#e9e2d6;aspect-ratio:3/2}
+.kt-frame>img{display:block;width:100%;height:100%;object-fit:cover;transition:opacity .16s ease-out,transform .5s cubic-bezier(.22,1,.36,1)}
+.kt-frame.fade>img{opacity:0;transform:scale(1.015)}
+@media (prefers-reduced-motion:reduce){.kt-frame>img{transition:none}}
+/* pins on the overview */
+.kt-pins{position:absolute;inset:0}
+.kt-pin{position:absolute;transform:translate(-50%,-50%);width:44px;height:44px;border:0;background:none;padding:0;cursor:pointer;display:grid;place-items:center}
+.kt-pin span{display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--ink);color:#fff;font:800 15px var(--display);box-shadow:0 0 0 3px #fff,0 4px 10px rgba(0,0,0,.35);transition:transform .16s cubic-bezier(.34,1.56,.64,1),background .15s}
+.kt-pin:hover span,.kt-pin:focus-visible span{transform:scale(1.15)}
+.kt-pin.on span{background:var(--accent);transform:scale(1.2)}
+.kt-pin.no span{background:#8a8173;animation:ktno .32s ease-out}
+@keyframes ktno{20%{transform:translateX(-5px)}50%{transform:translateX(4px)}80%{transform:translateX(-2px)}}
+@media (prefers-reduced-motion:no-preference){.kt-frame.map .kt-pin span{animation:ktpin .42s cubic-bezier(.34,1.56,.64,1) both}.kt-frame.map .kt-pin:nth-child(2) span{animation-delay:.05s}.kt-frame.map .kt-pin:nth-child(3) span{animation-delay:.1s}.kt-frame.map .kt-pin:nth-child(4) span{animation-delay:.15s}.kt-frame.map .kt-pin:nth-child(5) span{animation-delay:.2s}.kt-frame.map .kt-pin:nth-child(6) span{animation-delay:.25s}.kt-frame.map .kt-pin:nth-child(7) span{animation-delay:.3s}.kt-frame.map .kt-pin:nth-child(8) span{animation-delay:.35s}.kt-frame.map .kt-pin:nth-child(9) span{animation-delay:.4s}}
+@keyframes ktpin{from{opacity:0;transform:scale(.6)}to{opacity:1;transform:none}}
+@media (max-width:560px){.kt-pin span{width:24px;height:24px;font-size:12px;box-shadow:0 0 0 2px #fff,0 3px 8px rgba(0,0,0,.35)}}
+/* you are here: the overview in the corner of each step */
+.kt-here{position:absolute;right:10px;bottom:10px;width:27%;max-width:150px;aspect-ratio:3/2;border-radius:8px;overflow:hidden;border:2px solid #fff;box-shadow:0 6px 16px rgba(0,0,0,.35)}
+.kt-here img{display:block;width:100%;height:100%;object-fit:cover;filter:saturate(.6) brightness(.85)}
+.kt-here i{position:absolute;width:12px;height:12px;margin:-6px 0 0 -6px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 2px #fff;transition:left .4s cubic-bezier(.22,1,.36,1),top .4s cubic-bezier(.22,1,.36,1)}
+@media (prefers-reduced-motion:no-preference){.kt-here i::after{content:"";position:absolute;inset:-3px;border-radius:50%;border:2px solid var(--accent);animation:kthere 1.6s ease-out infinite}}
+@keyframes kthere{from{transform:scale(1);opacity:.8}to{transform:scale(2.4);opacity:0}}
+/* the words beside the picture */
+.kt-side{min-width:0}
+@media (prefers-reduced-motion:no-preference){.kt-side.in{animation:ktin .3s cubic-bezier(.22,1,.36,1)}}
+@keyframes ktin{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.kt-k{margin:0;font:700 .82rem var(--text);color:var(--accent);letter-spacing:.01em}
+.kt-side h2{margin:2px 0 8px;font:800 clamp(1.35rem,4.6vw,1.75rem)/1.15 var(--display);letter-spacing:-.01em}
+.kt-t{margin:0 0 10px;font-size:1.05rem;line-height:1.5}
+.kt-break{margin:0 0 12px;padding:9px 12px;border-radius:10px;background:var(--warn-bg);font-size:.95rem;line-height:1.4}
+.kt-words{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 8px}
+.kt-w{font:600 .92rem var(--text);padding:7px 12px;border-radius:999px;border:1.5px solid var(--line2);background:#fff;cursor:pointer}
+.kt-w.on{border-color:var(--ink);background:var(--ink);color:#fff}
+.kt-def{margin:0 0 10px;padding:10px 12px;border-radius:10px;background:#fff;border:1.5px solid var(--line);font-size:.95rem;line-height:1.45}
+.kt-not{color:var(--muted)}
+.kt-dots{display:flex;gap:5px;margin:12px 0 4px}
+.kt-dots i{width:22px;height:5px;border-radius:9px;background:var(--line)}
+.kt-dots i.done{background:var(--ink)}
+.kt-dots i.on{background:var(--accent)}
+.kt-nav{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}
+.kt-nav .btn{margin:0;min-height:48px}
+.kt-nav.col{flex-direction:column;align-items:stretch}
+.kt-link{font-weight:700;color:var(--ink);padding:8px 0}
+.kt-legend{list-style:none;margin:6px 0 4px;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:4px 10px}
+.kt-legend button{display:block;width:100%;text-align:left;background:none;border:0;padding:5px 4px;border-radius:8px;font:600 .9rem/1.25 var(--text);cursor:pointer;color:var(--ink)}
+.kt-legend button b{display:inline-grid;place-items:center;width:20px;height:20px;border-radius:50%;background:var(--ink);color:#fff;font:800 11px var(--display);margin-right:4px}
+.kt-legend button span{color:var(--muted);font-weight:500}
+.kt-legend button.on,.kt-legend button:hover{background:var(--track)}
+.kt-legend button.on b{background:var(--accent)}
+.kt-pop{margin-top:10px;padding:12px 14px;border-radius:12px;border:2px solid var(--ink);background:#fff}
+.kt-pop h3{margin:0 0 4px;font:800 1.3rem var(--display)}
+.kt-pop p{margin:0 0 6px;line-height:1.45}
+@media (prefers-reduced-motion:no-preference){.kt-pop.in{animation:ktin .2s cubic-bezier(.22,1,.36,1)}}
+.kt-fb{min-height:1.5em;margin:0 0 6px;font-size:1rem}
+.kt-credit{margin:8px 0 0;font-size:.8rem;color:var(--muted)}
+@media print{#tour{display:none}}

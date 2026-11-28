@@ -26,7 +26,9 @@
     bar.className = "site-bar";
     bar.setAttribute("aria-label", "Vargas Studio");
     var page = "/#/p/" + pid;
-    bar.innerHTML = kind === "game"
+    bar.innerHTML = (pid === "skill-quest" || pid === "ai-made-ez") /* AI Made EZ has its own brand bar right below: don't repeat the name */
+      ? '<a href="/">← Vargas Studio</a>'
+      : kind === "game"
       ? '<a href="/#ideas">← Vargas Studio</a><a class="site-home" href="' + page + '">How I built it →</a>'
       : '<a href="' + page + '">← ' + NAMES[pid] + '</a><a class="site-home" href="/">Vargas Studio</a>';
     document.body.insertBefore(bar, document.body.firstChild);

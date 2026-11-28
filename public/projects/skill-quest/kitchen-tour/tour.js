@@ -1,0 +1,180 @@
+/* The kitchen tour: one illustrated kitchen you can tap, then a step-by-step walk following one real order.
+   Learning design (ideas/skill-quest/ai-words-game/research-visual-learning.md): name the parts first (pre-training),
+   one idea per step (segmenting), the part lit up on a small map (signaling), words beside the picture (contiguity),
+   the real AI word named every time, where the kitchen idea breaks, then a 3-tap check (retrieval).
+   Pictures: semi-realistic illustrations made with AI (Figma), her choice for this page (28 Nov 2026). */
+(function () {
+  "use strict";
+  var root = document.getElementById("tour"); if (!root) return;
+  var M = window.EZMAP;
+  var IMG = "/projects/skill-quest/kitchen-tour/img/";
+  var reduce = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
+  function esc(s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
+
+  /* the parts of the kitchen, placed on the overview picture (percent of width / height) */
+  var PARTS = [
+    { id: "order", x: 9, y: 30, part: "Your order", word: "Prompt", line: "What you send: your words and anything you attach." },
+    { id: "counter", x: 62, y: 80, part: "The counter", word: "Context window", line: "Everything the AI can see right now." },
+    { id: "pieces", x: 31, y: 69, part: "Chopped pieces", word: "Token", line: "The small chunks of text it reads and counts." },
+    { id: "chef", x: 46, y: 41, part: "The chef", word: "Model", line: "The AI that writes the answer." },
+    { id: "tools", x: 66, y: 27, part: "Tools rack", word: "Tool use", line: "Search, math, email: actions it can ask your app to run." },
+    { id: "pantry", x: 86, y: 21, part: "The pantry", word: "RAG", line: "Looking up your own files before answering." },
+    { id: "brigade", x: 24, y: 43, part: "The helpers", word: "Agent", line: "AI that works in steps, with helpers, until the job is done." },
+    { id: "inspector", x: 91, y: 45, part: "The inspector", word: "Eval", line: "A repeatable test of how well it does the job." },
+    { id: "plate", x: 82, y: 70, part: "The plate", word: "Answer", line: "What comes back to you. Check it before you use it." }
+  ];
+  var BY = {}; PARTS.forEach(function (p) { BY[p.id] = p; });
+
+  /* one order, followed through the kitchen */
+  var STEPS = [
+    { img: 1, part: "order", title: "Your order is the prompt",
+      text: "You hand the chef an order: “Write a thank-you note to my bakery customers.” Your words plus anything you attach. The clearer the order, the less the chef has to guess.",
+      words: ["Prompt", "System prompt", "Examples"] },
+    { img: 2, part: "counter", title: "The counter is the context window",
+      text: "The chef can only use what's on the counter: your order, the files you added, the chat so far. Everything is chopped into small pieces called tokens. The counter is big, but it has an edge.",
+      words: ["Context window", "Token"] },
+    { img: 3, part: "chef", title: "The chef is the model",
+      text: "The chef writes the answer one small piece at a time, each time picking what most likely comes next. On a hard order it can stop and think first.",
+      words: ["Model", "LLM", "Thinking"],
+      breaks: "A real chef knows facts. The model predicts words, so it can sound sure and still be wrong." },
+    { img: 4, part: "tools", title: "The tools rack is tool use",
+      text: "Some orders need more than cooking: today's price, real math, sending an email. The chef asks for a tool, your app runs it, and the result goes back on the counter.",
+      words: ["Tool use", "Tool call", "MCP"],
+      breaks: "The chef never holds the tool. Your app runs it and hands back the result." },
+    { img: 5, part: "pantry", title: "The pantry is RAG",
+      text: "Before cooking, the chef can look up your own recipes: your handbook, your price list. The right pages go onto the counter, so the answer comes from your sources.",
+      words: ["RAG", "Embeddings", "Citations"],
+      breaks: "It finds pages by meaning, not exact words, and only reads the pages it finds." },
+    { img: 6, part: "brigade", title: "The helpers are agents",
+      text: "For a big job, the head chef plans the steps, hands parts to helpers, checks their work and keeps going until it's done. Each helper gets their own small counter.",
+      words: ["Agent", "Subagent", "Orchestrator"] },
+    { img: 7, part: "inspector", title: "The inspector runs evals",
+      text: "Before you trust the kitchen with real customers, test it: the same orders, scored the same way, every time you change something.",
+      words: ["Eval", "Grader", "Success criteria"] },
+    { img: 8, part: "plate", title: "The plate is the answer",
+      text: "The answer comes back to you. Look before you eat: check names, numbers and quotes. A chef can confidently plate something it made up.",
+      words: ["Hallucination", "Citations"],
+      breaks: "Made-up facts look exactly like real ones. That's why you check." },
+    { img: 9, part: "counter", title: "Where the kitchen idea breaks",
+      text: "At closing, the counter is wiped. A new chat starts empty: the chef doesn't remember you unless memory or a project puts notes back on the counter. And chatting never changes the chef.",
+      words: ["Memory", "Project", "Weights"] }
+  ];
+  var CHECK = [
+    { q: "Tap where everything the AI can see lives.", a: "counter" },
+    { q: "Tap what writes the answer.", a: "chef" },
+    { q: "Tap where it looks up your own files.", a: "pantry" }
+  ];
+
+  var step = -1, chk = 0, chkRight = 0, chkTries = 0;
+  root.innerHTML =
+    '<div class="kt-stage" id="ktStage">' +
+      '<div class="kt-frame" id="ktFrame"><img id="ktImg" src="' + IMG + 'scene-00.jpg" alt="An illustrated restaurant kitchen: the order rail, the head chef at a long counter of chopped ingredients, a tool rack, pantry shelves, two helpers and an inspector tasting a plate." width="1400" height="933">' +
+        '<div class="kt-pins" id="ktPins"></div>' +
+        '<div class="kt-here" id="ktHere" hidden><img src="' + IMG + 'scene-00.jpg" alt=""><i id="ktHereDot"></i></div>' +
+      "</div>" +
+      '<div class="kt-side" id="ktSide"></div>' +
+    "</div>" +
+    '<p class="kt-credit">Illustrations made with AI for AI Made EZ.</p>';
+  var frame = document.getElementById("ktFrame"), img = document.getElementById("ktImg"), pins = document.getElementById("ktPins"), side = document.getElementById("ktSide");
+  var here = document.getElementById("ktHere"), hereDot = document.getElementById("ktHereDot");
+
+  function drawPins(mode) {
+    pins.innerHTML = PARTS.map(function (p, i) {
+      return '<button type="button" class="kt-pin" data-p="' + p.id + '" style="left:' + p.x + "%;top:" + p.y + '%" aria-label="' + esc(p.part + ": " + p.word) + '"><span>' + (mode === "check" ? "" : i + 1) + "</span></button>";
+    }).join("");
+  }
+  function legend() {
+    return '<ol class="kt-legend">' + PARTS.map(function (p, i) { return '<li><button type="button" data-p="' + p.id + '"><b>' + (i + 1) + "</b> " + esc(p.part) + " <span>= " + esc(p.word) + "</span></button></li>"; }).join("") + "</ol>";
+  }
+  function swap(n, cb) {
+    var src = IMG + "scene-" + ("0" + n).slice(-2) + ".jpg";
+    if (img.getAttribute("src") === src) { cb && cb(); return; }
+    if (reduce) { img.src = src; cb && cb(); return; }
+    frame.classList.add("fade");
+    setTimeout(function () { img.src = src; img.onload = function () { frame.classList.remove("fade"); }; cb && cb(); }, 160);
+  }
+  function overview() {
+    step = -1; swap(0); frame.classList.add("map"); drawPins("tour"); here.hidden = true;
+    side.innerHTML = '<div class="kt-nav"><button type="button" class="btn" data-go="0">Take the tour: 9 steps</button></div><div class="kt-pop" id="ktPop" hidden></div>' +
+      '<p class="kt-k" style="margin-top:14px">Each part is a real AI word</p>' + legend();
+  }
+  function showPart(id) {
+    var p = BY[id], pop = document.getElementById("ktPop"); if (!p || !pop) return;
+    pins.querySelectorAll(".kt-pin").forEach(function (b) { b.classList.toggle("on", b.dataset.p === id); });
+    side.querySelectorAll(".kt-legend button").forEach(function (b) { b.classList.toggle("on", b.dataset.p === id); });
+    var w = M && M.get(p.word);
+    pop.innerHTML = '<p class="kt-k">' + esc(p.part) + "</p><h3>" + esc(p.word) + "</h3><p>" + esc(p.line) + "</p>" +
+      (w && w[3] ? '<p class="kt-not"><b>Not:</b> ' + esc(w[3].replace(/^not /i, "")) + "</p>" : "");
+    pop.hidden = false;
+    if (!reduce) { pop.classList.remove("in"); void pop.offsetWidth; pop.classList.add("in"); }
+    if (window.innerWidth < 900) pop.scrollIntoView({ block: "nearest", behavior: reduce ? "auto" : "smooth" });
+  }
+  function go(n) {
+    if (n < 0) return overview();
+    if (n >= STEPS.length) return check();
+    step = n; var s = STEPS[n], p = BY[s.part];
+    frame.classList.remove("map"); pins.innerHTML = "";
+    swap(s.img);
+    here.hidden = false; hereDot.style.left = p.x + "%"; hereDot.style.top = p.y + "%";
+    side.innerHTML = '<p class="kt-k">Step ' + (n + 1) + " of " + STEPS.length + "</p><h2>" + esc(s.title) + '</h2><p class="kt-t">' + esc(s.text) + "</p>" +
+      (s.breaks ? '<p class="kt-break"><b>Not quite like a kitchen:</b> ' + esc(s.breaks) + "</p>" : "") +
+      '<div class="kt-words">' + s.words.filter(function (w) { return M && M.get(w); }).map(function (w) { return '<button type="button" class="kt-w" data-w="' + esc(w) + '">' + esc(w) + "</button>"; }).join("") + '</div><div class="kt-def" id="ktDef" hidden></div>' +
+      '<div class="kt-dots" aria-hidden="true">' + STEPS.map(function (x, i) { return "<i" + (i === n ? ' class="on"' : i < n ? ' class="done"' : "") + "></i>"; }).join("") + "</div>" +
+      '<div class="kt-nav"><button type="button" class="btn ghost" data-go="' + (n - 1) + '">Back</button><button type="button" class="btn" data-go="' + (n + 1) + '">' + (n === STEPS.length - 1 ? "Quick check" : "Next") + "</button></div>";
+    if (!reduce) { side.classList.remove("in"); void side.offsetWidth; side.classList.add("in"); }
+  }
+  function check() {
+    step = STEPS.length; chk = 0; chkRight = 0; swap(0); frame.classList.add("map"); here.hidden = true; drawPins("check"); askCheck();
+  }
+  function askCheck() {
+    chkTries = 0;
+    var c = CHECK[chk];
+    side.innerHTML = '<p class="kt-k">Quick check · ' + (chk + 1) + " of " + CHECK.length + "</p><h2>" + esc(c.q) + '</h2><p class="kt-t">Tap the picture.</p><p class="kt-fb" id="ktFb" role="status" aria-live="polite"></p>' +
+      '<div class="kt-nav"><button type="button" class="btn ghost" data-go="' + (STEPS.length - 1) + '">Back to the tour</button></div>';
+    pins.querySelectorAll(".kt-pin").forEach(function (b) { b.classList.remove("on", "no"); });
+  }
+  function answer(id) {
+    var c = CHECK[chk], fb = document.getElementById("ktFb"), p = BY[id], ok = id === c.a, btn = pins.querySelector('[data-p="' + id + '"]');
+    if (ok) {
+      if (!chkTries) chkRight++;
+      btn.classList.add("on"); fb.innerHTML = "<b>Yes: " + esc(BY[c.a].part) + " = " + esc(BY[c.a].word) + ".</b> " + esc(BY[c.a].line);
+      if (window.SQSound) window.SQSound.play("tick", chk);
+      setTimeout(function () { chk++; if (chk < CHECK.length) askCheck(); else done(); }, reduce ? 900 : 1500);
+    } else {
+      chkTries++; btn.classList.add("no"); setTimeout(function () { btn.classList.remove("no"); }, 600);
+      fb.innerHTML = "That's " + esc(p.part.toLowerCase()) + " (" + esc(p.word) + "). " + (chkTries > 1 ? "Look for " + esc(BY[c.a].part.toLowerCase()) + "." : "Try another part.");
+    }
+  }
+  function done() {
+    pins.querySelectorAll(".kt-pin").forEach(function (b) { b.classList.add("on"); });
+    if (window.SQSound) window.SQSound.play("win");
+    side.innerHTML = '<p class="kt-k">Tour done</p><h2>' + (chkRight === CHECK.length ? "3 of 3. You know the kitchen." : chkRight + " of 3 on the first tap.") + '</h2><p class="kt-t">Now make the words stick: a 2-minute game that brings back the ones you miss.</p>' +
+      '<div class="kt-nav col"><a class="btn" href="/projects/skill-quest/the-pass/">Play The Pass</a><button type="button" class="btn ghost" data-go="-1">Back to the kitchen</button><a class="kt-link" href="#kmap">Every word, by station ↓</a></div>';
+  }
+
+  root.addEventListener("click", function (e) {
+    var g = e.target.closest("[data-go]"); if (g) { go(+g.dataset.go); if (window.innerWidth < 900) root.scrollIntoView({ block: "start", behavior: reduce ? "auto" : "smooth" }); return; }
+    var pin = e.target.closest("[data-p]");
+    if (pin) { if (step === STEPS.length) answer(pin.dataset.p); else showPart(pin.dataset.p); return; }
+    var w = e.target.closest(".kt-w");
+    if (w) {
+      var d = document.getElementById("ktDef"), wd = M.get(w.dataset.w), open = !d.hidden && d.dataset.w === w.dataset.w;
+      side.querySelectorAll(".kt-w").forEach(function (b) { b.classList.toggle("on", !open && b === w); });
+      if (open) { d.hidden = true; return; }
+      d.dataset.w = w.dataset.w;
+      d.innerHTML = "<b>" + esc(wd[0]) + ":</b> " + esc(wd[2]) + (wd[3] ? ' <span class="kt-not"><b>Not:</b> ' + esc(wd[3].replace(/^not /i, "")) + "</span>" : "");
+      d.hidden = false;
+    }
+  });
+  root.addEventListener("keydown", function (e) {
+    if (step < 0 || step >= STEPS.length) return;
+    if (e.key === "ArrowRight") go(step + 1); else if (e.key === "ArrowLeft") go(step - 1);
+  });
+  /* swipe on the picture to move through the steps */
+  var sx = null;
+  frame.addEventListener("touchstart", function (e) { sx = e.touches[0].clientX; }, { passive: true });
+  frame.addEventListener("touchend", function (e) { if (sx == null || step < 0 || step >= STEPS.length) return; var dx = e.changedTouches[0].clientX - sx; sx = null; if (Math.abs(dx) > 50) go(step + (dx < 0 ? 1 : -1)); });
+  /* preload the step pictures after the page settles */
+  setTimeout(function () { for (var i = 1; i <= 9; i++) { var im = new Image(); im.src = IMG + "scene-0" + i + ".jpg"; } }, 1500);
+  overview();
+})();
