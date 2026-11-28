@@ -3,7 +3,7 @@
 /* how one answer gets made */
 .kflow{list-style:none;margin:0 0 14px;padding:14px 12px;display:grid;grid-template-columns:repeat(5,1fr);gap:6px;border:2px solid var(--ink);border-radius:14px;background:#fff;position:relative;overflow:hidden}
 .kflow li{position:relative;text-align:center;padding:0 4px}
-.kflow li+li::before{content:"→";position:absolute;left:-9px;top:2px;font:700 14px var(--mono);color:var(--line2)}
+.kflow li+li::before{content:"→";position:absolute;left:-9px;top:2px;font:700 14px var(--text);color:var(--line2)}
 .kflow b{display:block;font:800 .98rem/1.15 var(--display)}
 .kflow span{display:block;font-size:.78rem;color:var(--muted);line-height:1.25;margin-top:3px}
 .kdot{position:absolute;left:0;bottom:6px;width:22px;height:6px;border-radius:9px;background:var(--accent);opacity:0}
@@ -14,7 +14,7 @@
 @media (max-width:560px){.kflow{grid-template-columns:1fr;gap:2px;padding:10px 14px}.kflow li{display:flex;gap:8px;align-items:baseline;text-align:left;padding:4px 0}.kflow li+li::before{content:"↓";position:static;margin-right:2px}.kflow span{margin:0}.kdot{display:none}}
 /* bar: legend + count + play */
 .kbar{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;margin:0 0 12px}
-.klegend{display:flex;gap:12px;margin:0;font:700 12px var(--mono);color:var(--muted)}
+.klegend{display:flex;gap:12px;margin:0;font:700 12px var(--text);color:var(--muted)}
 .klegend span::before{content:"";display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:5px;vertical-align:-1px;border:2px solid var(--ink)}
 .klegend .s1::before{background:linear-gradient(90deg,var(--ink) 50%,#fff 50%)}
 .klegend .s2::before{background:var(--ink)}
@@ -50,7 +50,7 @@
 .kpop::before{content:"";position:absolute;top:-8px;left:calc(var(--ax,50%) - 7px);width:12px;height:12px;background:#fff;border-left:2px solid var(--ink);border-top:2px solid var(--ink);transform:rotate(45deg)}
 .kpop.sheet{position:fixed;left:8px;right:8px;bottom:8px;top:auto;width:auto;max-width:none;border-radius:18px;padding:18px 18px 16px;max-height:46vh;overflow:auto}
 .kpop.sheet::before{display:none}
-.kpop .kz{margin:4px 0 0;font:700 11px var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--hue)}
+.kpop .kz{margin:4px 0 0;font:700 11px var(--text);letter-spacing:.06em;text-transform:uppercase;color:var(--hue)}
 .kpop h3{margin:2px 0 6px;font:800 1.35rem/1.1 var(--display)}
 .kpop p{margin:0 0 8px;font-size:.95rem;line-height:1.45}
 .kpop .kk{font-style:italic;color:var(--muted)}
@@ -70,3 +70,8 @@
 .kw.s2{background:var(--hue);color:#fff;border-color:var(--hue)}
 .kw.s2::before{background:#fff;border-color:#fff}
 .kw.s2:hover,.kw.s2.on{background:var(--hue);color:#fff}
+.klegend{font:600 12px var(--text)}
+#kfold>summary{list-style:none;cursor:pointer;display:inline-block;margin:10px 0 0;padding:12px 18px;border:2px solid var(--ink);border-radius:12px;background:#fff;font:800 1.05rem var(--display)}
+#kfold>summary::-webkit-details-marker{display:none}
+#kfold[open]>summary{margin-bottom:6px}
+#kfold .kflow,#kfold .kplay{display:none}

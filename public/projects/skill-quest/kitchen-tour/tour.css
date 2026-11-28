@@ -57,3 +57,7 @@
 .kt-fb{min-height:1.5em;margin:0 0 6px;font-size:1rem}
 .kt-credit{margin:8px 0 0;font-size:.8rem;color:var(--muted)}
 @media print{#tour{display:none}}
+.kt-wl{margin:6px 0 2px;font:600 .85rem var(--text);color:var(--muted)}
+.kt-k{font-family:var(--text)}
+.kt-here{width:22%;max-width:132px}
+.kt-here b{position:absolute;left:0;right:0;bottom:0;padding:2px 4px;background:rgba(21,20,17,.72);color:#fff;font:600 10px/1.3 var(--text);text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
