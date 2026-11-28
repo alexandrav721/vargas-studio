@@ -22,7 +22,10 @@
     { id: "inspector", x: 90, y: 58, part: "The inspector", word: "Eval", line: "A repeatable test of how well it does the job." },
     { id: "plate", x: 82, y: 70, part: "The plate", word: "Answer", line: "What comes back to you. Check it before you use it." }
   ];
+  var LBL = { order: [3, 22, "l"], counter: [30, 74, "c"], chef: [46, 49, "c"], tools: [66, 16, "c"], pantry: [97, 9, "r"], brigade: [21, 54, "c"], inspector: [97, 46, "r"], plate: [80, 81, "c"] };
+  PARTS.forEach(function (p) { var l = LBL[p.id]; if (l) { p.lx = l[0]; p.ly = l[1]; p.al = l[2]; } });
   var BY = {}; PARTS.forEach(function (p) { BY[p.id] = p; });
+  var DEEP = window.EZ_DEEP || {};
 
   /* one order, followed through the kitchen */
   var STEPS = [
@@ -86,13 +89,16 @@
       '<div class="kt-side" id="ktSide"></div>' +
     "</div>" +
     '<p class="kt-credit">Illustrations made with AI.</p><p class="sr" id="ktSay" aria-live="polite"></p>';
-  var frame = document.getElementById("ktFrame"), img = document.getElementById("ktImg"), pins = document.getElementById("ktPins"), side = document.getElementById("ktSide");
+  var stage = document.getElementById("ktStage"), frame = document.getElementById("ktFrame"), img = document.getElementById("ktImg"), pins = document.getElementById("ktPins"), side = document.getElementById("ktSide");
   var here = document.getElementById("ktHere"), hereDot = document.getElementById("ktHereDot"), hereLbl = document.getElementById("ktHereLbl");
   var ALT0 = img.alt;
 
+  /* labels sit right on the picture: number, kitchen part, AI word. In the check, the AI word is hidden. */
   function drawPins(mode) {
     pins.innerHTML = PARTS.map(function (p, i) {
-      return '<button type="button" class="kt-pin" data-p="' + p.id + '" style="left:' + p.x + "%;top:" + p.y + '%" aria-label="' + esc(p.part + ": " + p.word) + '"><span>' + (i + 1) + "</span></button>";
+      var part = p.part.replace(/^The /, ""); part = part.charAt(0).toUpperCase() + part.slice(1);
+      return '<button type="button" class="kt-pin kt-tag a-' + (p.al || "c") + '" data-p="' + p.id + '" style="left:' + (p.lx != null ? p.lx : p.x) + "%;top:" + (p.ly != null ? p.ly : p.y) + '%" aria-label="' + esc(mode === "check" ? (i + 1) + ". " + p.part : p.part + ": " + p.word) + '">' +
+        "<span>" + (i + 1) + '</span><em><b>' + esc(part) + "</b>" + (mode === "check" ? "" : '<i>' + esc(p.word) + "</i>" + (DEEP[p.id] && DEEP[p.id].tag ? '<u>' + esc(DEEP[p.id].tag) + "</u>" : "")) + "</em></button>";
     }).join("");
   }
   function legend() {
@@ -114,17 +120,27 @@
     cb && cb();
   }
   function overview() {
-    step = -1; swap(0); img.alt = ALT0; frame.classList.add("map"); drawPins("tour"); here.hidden = true;
-    side.innerHTML = '<div class="kt-nav"><button type="button" class="btn" data-go="0">Take the 2-minute tour</button></div><div class="kt-pop" id="ktPop" hidden></div>' +
-      '<p class="kt-k" style="margin-top:14px">Each part is a real AI word</p>' + legend();
+    step = -1; swap(0); img.alt = ALT0; frame.classList.add("map"); stage.classList.add("ov"); drawPins("tour"); here.hidden = true;
+    side.innerHTML = '<div class="kt-pop kt-intro" id="ktPop"><p class="kt-t"><b>Tap any label</b> to learn more, try it yourself, and go deeper.</p></div>' +
+      '<div class="kt-nav"><button type="button" class="btn" data-go="0">Take the 2-minute tour</button></div>';
   }
-  function showPart(id) {
+  var GLOSS = "/projects/skill-quest/school/kitchen/glossary.html#";
+  function slug(t) { return t.toLowerCase().replace(/[^a-z0-9]+/g, "-"); }
+  function showPart(id, soft) {
     var p = BY[id], pop = document.getElementById("ktPop"); if (!p || !pop) return;
+    if (pop.dataset.p === id && !soft) return;
+    pop.dataset.p = id; pop.classList.remove("kt-intro");
     pins.querySelectorAll(".kt-pin").forEach(function (b) { b.classList.toggle("on", b.dataset.p === id); });
-    side.querySelectorAll(".kt-legend button").forEach(function (b) { b.classList.toggle("on", b.dataset.p === id); });
-    var w = M && M.get(p.word);
-    pop.innerHTML = '<p class="kt-k">' + esc(p.part) + "</p><h3>" + esc(p.word) + "</h3><p>" + esc(p.line) + "</p>" +
-      (w && w[3] ? '<p class="kt-not"><b>Not:</b> ' + esc(w[3].replace(/^not /i, "")) + "</p>" : "");
+    var d = DEEP[id] || {}, gw = id === "plate" ? "Hallucination" : p.word, w = M && M.get(gw), i = PARTS.indexOf(p);
+    var more = (d.more || []).map(function (r) { return '<li><a href="' + esc(r[1]) + '"' + (/^https?:/.test(r[1]) ? ' target="_blank" rel="noopener"' : "") + "><b>" + esc(r[0]) + (/^https?:/.test(r[1]) ? ' <small aria-label="opens another site">↗</small>' : "") + "</b>" + (r[2] ? "<span>" + esc(r[2]) + "</span>" : "") + "</a></li>"; }).join("");
+    pop.innerHTML = '<div class="kt-ph"><span class="kt-n">' + (i + 1) + '</span><div><p class="kt-k">' + esc(p.part) + "</p><h3>" + esc(p.word) + "</h3></div></div>" +
+      "<p>" + esc(d.explain || p.line) + "</p>" +
+      (w && w[3] ? '<p class="kt-not"><b>Not:</b> ' + esc(w[3].replace(/^not /i, "")) + "</p>" : "") +
+      (d.tryit ? '<div class="kt-try"><p class="kt-k">Try it in 5 minutes</p><p>' + esc(d.tryit) + "</p></div>" : "") +
+      (d.next ? '<div class="kt-next"><p class="kt-k">What to do next</p><ol>' + d.next.map(function (x) { return "<li>" + esc(x) + "</li>"; }).join("") + "</ol></div>" : "") +
+      '<div class="kt-more"><p class="kt-k">Go deeper</p><ul>' + more +
+      (w ? '<li><a href="' + GLOSS + slug(gw) + '"><b>' + esc(gw) + ' in Plain words</b><span>The full definition, plus the technical one</span></a></li>' : "") + "</ul></div>" +
+      '<div class="kt-nav"><button type="button" class="btn ghost" data-go="' + i + '">See it in the tour</button></div>';
     pop.hidden = false;
     if (!reduce) { pop.classList.remove("in"); void pop.offsetWidth; pop.classList.add("in"); }
     if (window.innerWidth < 900) pop.scrollIntoView({ block: "nearest", behavior: reduce ? "auto" : "smooth" });
@@ -132,7 +148,7 @@
   function go(n) {
     if (n < 0) return overview();
     if (n >= STEPS.length) return check();
-    step = n; var s = STEPS[n], p = BY[s.part];
+    stage.classList.remove("ov"); step = n; var s = STEPS[n], p = BY[s.part];
     frame.classList.remove("map"); pins.innerHTML = "";
     swap(s.img);
     var hx = s.here ? s.here[0] : p.x, hy = s.here ? s.here[1] : p.y;
@@ -147,7 +163,7 @@
     if (!reduce) { side.classList.remove("in"); void side.offsetWidth; side.classList.add("in"); }
   }
   function check() {
-    img.alt = ALT0; step = STEPS.length; chk = 0; chkRight = 0; missed = []; swap(0); frame.classList.add("map"); here.hidden = true; drawPins("check"); askCheck();
+    img.alt = ALT0; stage.classList.remove("ov"); step = STEPS.length; chk = 0; chkRight = 0; missed = []; swap(0); frame.classList.add("map"); here.hidden = true; drawPins("check"); askCheck();
   }
   function askCheck() {
     chkTries = 0;
@@ -189,6 +205,9 @@
       d.hidden = false;
     }
   });
+  if (window.matchMedia && matchMedia("(hover: hover) and (pointer: fine)").matches) {
+    root.addEventListener("mouseover", function (e) { var t = e.target.closest(".kt-tag"); if (t && step < 0) showPart(t.dataset.p, true); });
+  }
   document.addEventListener("keydown", function (e) {
     if (step < 0 || step >= STEPS.length || /input|textarea|select/i.test((document.activeElement || {}).tagName || "")) return;
     var rr = root.getBoundingClientRect(); if (rr.bottom < 80 || rr.top > window.innerHeight - 80) return;
