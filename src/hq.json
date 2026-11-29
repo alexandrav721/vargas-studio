@@ -414,7 +414,7 @@
  "ai-made-ez": {
   "who": "Everyday people new to AI, and people who want to build with it",
   "problem": "Everyone says AI is easy. I don't get it, and I'm unsure it's safe.",
-  "money": "Free, all of it. Donations through Patreon keep it going.",
+  "money": "Free, all of it. No paywall, no ads.",
   "edge": "AI is layers, and we show every one. Every prompt on the page, every word in plain words.",
   "hooks": [
    "Learn AI the way you learned to cook.",
@@ -433,7 +433,6 @@
    "Rewrite the pitch deck for one AI Made EZ"
   ],
   "waiting": [
-   "Set up a Patreon page and send the link",
    "Decide the brand name"
   ],
   "social": {
