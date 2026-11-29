@@ -104,3 +104,19 @@
 .outimg{display:block;width:100%;border:1px solid var(--line2);border-radius:10px}
 .doc .also .aline{display:inline;background:var(--ok-bg,#E3F1ED);border-radius:6px;padding:1px 4px;margin-right:4px}
 .doc .also .x{border:0;background:none;font:700 16px var(--text);color:var(--muted);cursor:pointer;min-width:28px;min-height:28px}
+/* review fixes 29 Nov: tables become cards on phones, "added" feedback, verdict spacing */
+@media (max-width:600px){
+  .out.md table,.out.md tbody,.out.md tr,.out.md td{display:block;min-width:0;width:auto}
+  .out.md tr.hd{display:none}
+  .out.md tr{border:1px solid var(--line);border-radius:10px;padding:8px 10px;margin:0 0 8px;background:#fff}
+  .out.md td{border:0;padding:2px 0}
+  .out.md td[data-l]::before{content:attr(data-l) ": ";font-weight:700;color:var(--muted)}
+  .out.md td:first-child{font-weight:700}
+  .out.md td:first-child::before{display:none}
+}
+.doc .also.flash{animation:alsoflash 1.6s ease-out}
+@keyframes alsoflash{0%,30%{background:var(--ok-bg,#E3F1ED)}100%{background:transparent}}
+@media (prefers-reduced-motion:reduce){.doc .also.flash{animation:none;outline:2px solid var(--ok,#1F7A6B)}}
+.addsay{min-height:1.4em}
+.proof .verdict .w{margin-right:8px}
+@media (max-width:899px){.tpl-hero .covers ul{-webkit-mask-image:linear-gradient(90deg,#000 85%,transparent);mask-image:linear-gradient(90deg,#000 85%,transparent);padding-right:24px}}

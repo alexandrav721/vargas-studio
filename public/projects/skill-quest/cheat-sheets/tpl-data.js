@@ -621,8 +621,8 @@ window.EZ_TPL = {
 "Add 3 more reply templates for: [your next 3 questions]."
 ],
 [
-"Test the voice",
-"Now reply to this new message in my voice: [paste a message]."
+"Short and long",
+"For each template, give a one-line version for texts too."
 ],
 [
 "Use it every day",
@@ -786,8 +786,8 @@ window.EZ_TPL = {
 "Add 5 quick questions to check the new person understood."
 ],
 [
-"Do the next job too",
-"Now do the same for [closing up]: [paste that memo]."
+"Photos to take",
+"Mark the steps where a photo would help, and say what to photograph."
 ]
 ],
 "out": {
@@ -960,7 +960,7 @@ window.EZ_TPL = {
 "guide": [
 [
 "Extra safe",
-"Have it email me a summary first, instead of doing anything."
+"Make the automation email me a summary first, instead of changing anything."
 ],
 [
 "Never used Zapier",
@@ -968,7 +968,7 @@ window.EZ_TPL = {
 ],
 [
 "Stay free",
-"Tell me if this fits the free plan, and what would push me over."
+"Keep it to one trigger and one action, so it fits Zapier’s free plan."
 ]
 ],
 "out": {
@@ -1655,7 +1655,7 @@ window.EZ_TPL = {
 "Leave a 30-minute empty block every afternoon."
 ],
 [
-"Straight into my calendar",
+"Easy to copy into my calendar",
 "Give each block as one line: day, start, end, title."
 ],
 [
@@ -1820,7 +1820,7 @@ window.EZ_TPL = {
 },
 {
 "t": "Want a month of them?",
-"d": "Use the A month of posts template next. It takes this same voice."
+"d": "Next, try A month of posts. It uses this same voice."
 }
 ],
 "where": null,
@@ -2116,7 +2116,7 @@ window.EZ_TPL = {
 "Say “Undo that. Only list fixes. Rewrite one sentence at most.”"
 ],
 [
-"The praise is vague",
+"The comments are vague",
 "Say “Point to the exact sentence for every comment.”"
 ]
 ],
@@ -2161,7 +2161,7 @@ window.EZ_TPL = {
 ],
 [
 "Only grammar",
-"Only fix spelling and grammar. Change nothing else."
+"Skip the 3 fixes. Only fix spelling and grammar, and change nothing else."
 ],
 [
 "Read it as them",
@@ -2225,7 +2225,7 @@ window.EZ_TPL = {
 {
 "key": "months",
 "label": "Sources from the last how many months",
-"hint": "",
+"hint": "Just a number, like 12.",
 "ex": "12",
 "covers": "fresh",
 "multi": false
@@ -2263,7 +2263,7 @@ window.EZ_TPL = {
 [
 "ChatGPT",
 "Free",
-"Search is on by default. Paste the brief."
+"It searches when it needs to. Add “Search the web” to be sure."
 ],
 [
 "Perplexity",
@@ -2275,6 +2275,10 @@ window.EZ_TPL = {
 [
 "It gave no links",
 "Turn on web search (or use Perplexity) and send the brief again."
+],
+[
+"I need a deeper report",
+"Turn on Research in Claude (paid plans) or Deep Research in ChatGPT, Gemini or Perplexity, then send the brief again."
 ],
 [
 "A link is broken or old",
@@ -2323,8 +2327,8 @@ window.EZ_TPL = {
 "Prefer the companies’ own pages over review sites."
 ],
 [
-"Go deeper",
-"Use Research mode and check at least 10 sources."
+"More sources",
+"Check at least 8 sources, and say which ones you couldn’t open."
 ]
 ],
 "out": {
@@ -2584,9 +2588,8 @@ window.EZ_TPL = {
 },
 {
 "t": "Put it in a sheet",
-"d": "Send this, then paste the result into Google Sheets or Excel:",
-"p": "Give me the table as CSV.",
-"ok": "Each value is in its own column."
+"d": "Copy the table from the answer and paste it into Google Sheets or Excel.",
+"ok": "Each value is in its own column. If it all lands in one column, use Data → Split text to columns."
 }
 ],
 "where": null,
@@ -2603,8 +2606,8 @@ window.EZ_TPL = {
 "group": "jobs",
 "guide": [
 [
-"For a spreadsheet",
-"Give it to me as CSV I can paste into Google Sheets."
+"Spreadsheet-ready",
+"Give me the table only, with no extra text, so I can paste it into a spreadsheet."
 ],
 [
 "Spot problems",
@@ -2612,7 +2615,7 @@ window.EZ_TPL = {
 ],
 [
 "Same thing next week",
-"Write this as instructions I can reuse next week."
+"Then write a short prompt I can reuse next week with a new list."
 ]
 ],
 "out": {
@@ -2660,7 +2663,7 @@ window.EZ_TPL = {
 {
 "key": "have",
 "label": "What’s in your fridge and cupboard",
-"hint": "List it fast. Tap Talk and walk around the kitchen.",
+"hint": "List it fast, or tap Talk if you see it.",
 "ex": "chicken thighs, a bag of rice, eggs, frozen peas, half a cabbage, 2 cans of tomatoes, pasta, cheddar, onions, garlic",
 "covers": "have",
 "multi": true
@@ -2918,7 +2921,7 @@ window.EZ_TPL = {
 [
 "ChatGPT",
 "Free",
-"Search is on by default. Paste the brief."
+"It searches when it needs to. Add “Search the web” to be sure."
 ],
 [
 "Perplexity",
@@ -3149,8 +3152,8 @@ window.EZ_TPL = {
 "group": "make",
 "guide": [
 [
-"Interview prep",
-"Then give me the 5 questions they’ll most likely ask, with my best true answer."
+"A strong first line",
+"Give me 3 options for the first sentence of the letter."
 ],
 [
 "For an online form",
@@ -3333,12 +3336,12 @@ window.EZ_TPL = {
 "group": "make",
 "guide": [
 [
-"Invitations",
-"Write a short invitation text for the family group chat."
+"A short toast",
+"Write a 1-minute toast I could give, warm and a little funny."
 ],
 [
-"Rain plan",
-"Add what changes if it rains."
+"Less stress on the day",
+"Add a list of jobs I can hand to guests who offer to help."
 ],
 [
 "Kids",
