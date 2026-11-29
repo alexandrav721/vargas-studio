@@ -25,7 +25,35 @@
         return x;
       });
       return "<" + b[0] + ">" + v + "</" + b[0] + ">";
-    }).join("\n");
+    }).join("\n") + also(t, a);
+  }
+  function also(t, a) {
+    var g = (a._add || []).map(function (i) { return (t.guide || [])[i]; }).filter(Boolean);
+    return g.length ? "\n<also>" + g.map(function (x) { return x[1]; }).join(" ") + "</also>" : "";
+  }
+  /* light Markdown for the example answers: headings, bold, lists, tables */
+  function mdHtml(src) {
+    var out = [], list = null, rows = [];
+    function inl(x) { return esc(x).replace(/\*\*(.+?)\*\*/g, "<b>$1</b>").replace(/\[([^\]]+)\]\((https?:[^)\s]+)\)/g, '<a href="$2" target="_blank" rel="noopener">$1</a>'); }
+    function endList() { if (list) { out.push("</" + list + ">"); list = null; } }
+    function endTable() {
+      if (!rows.length) return;
+      var r = rows.filter(function (x) { return !/^\s*\|?\s*:?-{2,}/.test(x); }).map(function (x) { return x.replace(/^\s*\|/, "").replace(/\|\s*$/, "").split("|"); });
+      out.push('<div class="tw"><table>' + r.map(function (c, i) { var tag = i ? "td" : "th"; return "<tr>" + c.map(function (x) { return "<" + tag + ">" + inl(x.trim()) + "</" + tag + ">"; }).join("") + "</tr>"; }).join("") + "</table></div>");
+      rows = [];
+    }
+    String(src).split("\n").forEach(function (ln) {
+      if (/^\s*\|/.test(ln)) { endList(); rows.push(ln); return; } endTable();
+      var m;
+      if ((m = ln.match(/^#{1,4}\s+(.*)/))) { endList(); out.push("<h4>" + inl(m[1]) + "</h4>"); }
+      else if ((m = ln.match(/^\s*[-*]\s+(.*)/))) { if (list !== "ul") { endList(); out.push("<ul>"); list = "ul"; } out.push("<li>" + inl(m[1]) + "</li>"); }
+      else if ((m = ln.match(/^\s*\d+[.)]\s+(.*)/))) { if (list !== "ol") { endList(); out.push("<ol>"); list = "ol"; } out.push("<li>" + inl(m[1]) + "</li>"); }
+      else if (/^\s*(---+|\*\*\*)\s*$/.test(ln)) { endList(); }
+      else if (ln.trim()) { endList(); out.push("<p>" + inl(ln) + "</p>"); }
+      else endList();
+    });
+    endList(); endTable();
+    return out.join("");
   }
   function whereTo(t, a) { return t.where && has(a[t.where]) ? String(a[t.where]).trim() : (t.lead || "Claude, ChatGPT, Lovable or Bolt"); }
   function md(t, a) {
@@ -45,7 +73,7 @@
   var home = document.getElementById("tpllist");
   if (home) {
     var st0 = load();
-    home.innerHTML = D.templates.map(function (t) {
+    var card = function (t) {
       var href = t.href || t.id + ".html", chips = "";
       if (t.href) chips = '<span>Opens the App planner</span>';
       else {
@@ -53,6 +81,11 @@
         chips = (n ? '<span class="go">' + n + " of " + m + " filled</span>" : '<span>' + t.covers.length + " things covered</span>") + (t.time ? "<span>" + esc(t.time) + "</span>" : "");
       }
       return '<a class="tcard" href="' + href + '"><span class="ic">' + U.icon(t.icon) + "</span><span><b>" + esc(t.name) + "</b><p>" + esc(t.promise) + '</p><span class="chips">' + chips + "</span></span></a>";
+    };
+    var GR = [["make", "Make something"], ["jobs", "Everyday jobs"]];
+    home.classList.remove("tcards");
+    home.innerHTML = GR.map(function (g) {
+      return '<h2 class="tgh">' + g[1] + '</h2><div class="tcards">' + D.templates.filter(function (t) { return (t.group || "make") === g[0]; }).map(card).join("") + "</div>";
     }).join("");
   }
   var root = document.getElementById("tpl"); if (!root) return;
@@ -86,12 +119,24 @@
     '<article class="doc" id="doc">' +
     T.brief.map(function (b) { return '<p class="sec"><b>' + esc(LBL[b[0]] || b[0].replace(/_/g, " ")) + "</b>" + fill(b[1]) + "</p>"; }).join("") +
     extra.map(function (f) { return '<p class="sec"><b>' + esc(f.label) + "</b>" + blank(f.key) + "</p>"; }).join("") +
+    '<p class="sec also" id="alsoSec" hidden><b>Also</b><span id="alsoTxt"></span></p>' +
     '</article><p class="small2" id="note"></p></div>' +
     '<aside class="side" id="side">' +
     '<div class="helper" id="helper" aria-live="polite"></div>' +
     '<div class="dl" id="dl"><button class="btn" type="button" id="dlmd">Download the file</button><button class="copy ghost" type="button" data-copy="brief">Copy</button>' +
     '<p class="small2" id="where"></p></div></aside></section>';
 
+  var G = T.guide || [], O = T.out;
+  if (G.length || O) {
+    h += '<section class="sec" id="examples"><p class="label">Examples</p><h2>Tell it what you want. See what comes back.</h2><div class="expair">';
+    if (G.length) h += '<div class="pane"><p class="k">Want something specific? Add a line.</p><ul class="wants">' + G.map(function (g, i) {
+      return '<li><b>' + esc(g[0]) + '</b><span class="line">“' + esc(g[1]) + '”</span><button class="mini add" type="button" data-g="' + i + '" aria-pressed="false">+ Add to my brief</button></li>';
+    }).join("") + '</ul><p class="small2">[Brackets] are yours to change.</p></div>';
+    if (O) h += '<div class="pane"><p class="k">What you get back</p><p class="small2">Claude’s real answer to the sample brief. ' + esc(T.sample || D.sample) + "</p>" +
+      (O.img ? '<img class="outimg" src="' + O.img + '" alt="Phone screenshot of the website Claude built from the sample brief" loading="lazy">'
+             : '<div class="out md clamp" id="outx">' + mdHtml(O.text) + '</div><button class="linkbtn" type="button" id="outmore" aria-expanded="false">Show the whole answer</button>') + "</div>";
+    h += "</div></section>";
+  }
   h += '<section class="sec" id="then"><p class="label">Next</p><h2>Then do this.</h2>';
   h += '<details class="ex"><summary>Pick a tool (free works)</summary><div class="toollist">' + T.tools.map(function (t) {
     return '<div class="tool"><b>' + esc(t[0]) + '</b><span class="badge' + (/^free/i.test(t[1]) ? " free" : "") + '">' + esc(t[1]) + '</span><span class="d">' + esc(t[2]) + "</span></div>";
@@ -118,9 +163,9 @@
       bar("Plain ask", P.plainScore, "p") + bar("With this", P.kitScore, "t") + '<p class="verdict">' + w + esc(P.reason) + "</p>" + (P.note ? '<p class="small2">' + esc(P.note) + "</p>" : "") + both +
       '</div><p class="small2">Scored 1 to 5 by a separate AI that didn’t know which was which, using a made-up business. Run ' + esc(D.checked) + ".</p></section>";
   }
-  h += '<section class="sec"><p class="label">More templates</p><div class="more">' + D.templates.filter(function (t) { return t.id !== T.id; }).map(function (t) {
+  h += '<section class="sec"><p class="label">More templates</p><div class="more">' + D.templates.filter(function (t) { return t.id !== T.id && (t.group || "make") === (T.group || "make"); }).map(function (t) {
     return '<a class="chip" href="' + (t.href || t.id + ".html") + '">' + esc(t.name) + "</a>";
-  }).join("") + '<a class="chip" href="./#quick">Quick templates</a></div></section>';
+  }).join("") + '<a class="chip" href="./">All templates</a></div></section>';
   root.innerHTML = h;
 
   var doc = document.getElementById("doc"), side = document.getElementById("side"), helper = document.getElementById("helper");
@@ -141,7 +186,22 @@
     var used = !!A._sample;
     note.textContent = (used ? "The sample business is made up. " : "") + "Saved on this phone only.";
     blanks.forEach(function (el) { el.classList.toggle("has", has(A[el.dataset.k])); });
+    var add = A._add || [], as = document.getElementById("alsoSec");
+    as.hidden = !add.length;
+    document.getElementById("alsoTxt").innerHTML = add.map(function (i) { var g = (T.guide || [])[i]; return g ? '<span class="aline">' + esc(g[1]) + ' <button class="x" type="button" data-g="' + i + '" aria-label="Remove this line">×</button></span>' : ""; }).join(" ");
+    [].forEach.call(document.querySelectorAll(".wants [data-g]"), function (b) { var on = add.indexOf(+b.dataset.g) >= 0; b.setAttribute("aria-pressed", String(on)); b.textContent = on ? "✓ Added" : "+ Add to my brief"; });
   }
+  function toggleAdd(i) {
+    var add = A._add = A._add || [], at = add.indexOf(i);
+    if (at >= 0) add.splice(at, 1); else add.push(i);
+    ST[T.id] = A; store(ST); paint();
+  }
+  document.addEventListener("click", function (e) {
+    var b = e.target.closest("[data-g]"); if (!b) return;
+    toggleAdd(+b.dataset.g);
+  });
+  var om = document.getElementById("outmore");
+  if (om) om.onclick = function () { var o = document.getElementById("outx"), on = o.classList.toggle("clamp"); om.setAttribute("aria-expanded", String(!on)); om.textContent = on ? "Show the whole answer" : "Show less"; if (on) o.scrollIntoView({ block: "nearest" }); };
   function set(k, v, from) {
     A[k] = v; ST[T.id] = A; store(ST);
     blanks.forEach(function (el) { if (el.dataset.k === k && el !== from) el.textContent = v || ""; });
@@ -210,7 +270,7 @@
 
   side.addEventListener("click", function (e) { if (!e.target.closest("#toempty")) return; var nx = blanks.filter(function (b) { return !has(A[b.dataset.k]); })[0]; if (nx) { nx.scrollIntoView({ block: "center" }); focusBlank(nx); } });
   document.getElementById("fillall").onclick = function () { A._sample = 1; T.fields.forEach(function (f) { if (!has(A[f.key])) set(f.key, f.ex); }); };
-  document.getElementById("clearall").onclick = function () { if (!confirm("Clear everything you typed here?")) return; delete A._sample; T.fields.forEach(function (f) { set(f.key, ""); }); };
+  document.getElementById("clearall").onclick = function () { if (!confirm("Clear everything you typed here?")) return; delete A._sample; A._add = []; T.fields.forEach(function (f) { set(f.key, ""); }); };
   document.getElementById("dlmd").onclick = function () {
     var blob = new Blob([md(T, A)], { type: "text/plain;charset=utf-8" }), a = document.createElement("a");
     a.href = URL.createObjectURL(blob); a.download = T.id + "-brief.txt"; document.body.appendChild(a); a.click();

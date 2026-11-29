@@ -242,6 +242,24 @@ window.EZ_TPL = {
 "kitImg": "../kits/img/first-website-template.jpg"
 },
 "lead": null,
+"group": "make",
+"guide": [
+[
+"It should feel like a site you like",
+"Make it feel like [a site I like]: the same amount of space and the same size photos. Don’t copy their words or logo."
+],
+[
+"More orders",
+"Put the main button at the top, and again at the bottom."
+],
+[
+"Easy to change later",
+"Keep all my prices in one list near the top, so I can edit them myself."
+]
+],
+"out": {
+"img": "../kits/img/first-website-template.jpg"
+},
 "sample": "Sample, made up for testing. Mira and her bakery are fictional.",
 "pdf": "../summaries/kit-first-website.html"
 },
@@ -250,7 +268,8 @@ window.EZ_TPL = {
 "name": "Your app",
 "icon": "app",
 "promise": "Plan a small app, room by room.",
-"href": "../build-kit/"
+"href": "../build-kit/",
+"group": "make"
 },
 {
 "id": "month-of-posts",
@@ -429,6 +448,24 @@ window.EZ_TPL = {
 "kitOut": "| Date | Post | Photo idea |\n|---|---|---|\n| Tue, Mar 3 | Closed today for an oven repair. Back Thursday, open at 7. | The dark oven with the door open, a tool bag on the floor. |\n| Thu, Mar 5 | We're open at 7. Cardamom buns are back on Saturday, $4.50, gone by 11. See you then. | A tray of cardamom buns, flour on the counter. |\n| Sat, Mar 7 | Cardamom buns today. $4.50 each. They sell out by 11, so come early. See you at 7. | Close-up of a cardamom bun, split open. |\n| Tue, Mar 10 | Birthday coming up? Custom cakes need 3 days' notice and start at $48. Ask us on your way to work. | A finished custom cake on the counter. |\n| Thu, Mar 12 | Hot cross buns start Tuesday, March 17. $3.75, until Easter. Cardamom buns this Saturday, $4.50. | A hand-written \"Tuesday\" sign next to the empty bun tray. |\n| Sat, Mar 14 | Cardamom buns today, $4.50. Gone by 11. Hot cross buns come Tuesday. See you at 7. | A line at the door early in the morning. |\n| Tue, Mar 17 | Hot cross buns are here. $3.75 each, until Easter. Warm, spiced, and gone by noon. Open 7am. | A tray of hot cross buns straight from the oven. |\n| Thu, Mar 19 | Cake for Sunday? Custom cakes need 3 days' notice, so today is the day to ask. From $48. | A baker piping the edge of a cake. |\n| Sat, Mar 21 | Two buns today. Cardamom, $4.50, gone by 11. Hot cross, $3.75, until Easter. See you at 7. | Both buns side by side on one tray. |\n| Tue, Mar 24 | Hot cross buns, $3.75. One for the walk to work, a few for later. Open 7am. | A paper bag of hot cross buns on the counter. |\n| Thu, Mar 26 | Planning a birthday for next week? Custom cakes start at $48 and need 3 days' notice. Ask us today. | A cake with a hand-lettered name on top. |\n| Sat, Mar 28 | Last cardamom Saturday of March. $4.50, gone by 11. Hot cross buns until Easter. See you at 7. | The last bun on an almost empty tray. |\n\nNotes: March has 13 Tuesdays, Thursdays and Saturdays, so I left out Tuesday, March 31 to keep it at 3 a week. I used the 2026 calendar, where March 3 is a Tuesday. Check \"back Thursday\" in the first post against your real plans."
 },
 "lead": "Claude, ChatGPT or Gemini",
+"group": "make",
+"guide": [
+[
+"Get replies",
+"Make every 4th post a question my followers can answer."
+],
+[
+"Shoot photos in one go",
+"Then list every photo I need, grouped so I can take them in one afternoon."
+],
+[
+"Ready for a scheduler",
+"Also give it as CSV: date, time, caption."
+]
+],
+"out": {
+"text": "| Date | Post | Photo idea |\n|---|---|---|\n| Tue, Mar 3 | Closed today for an oven repair. Back Thursday, open at 7. | The dark oven with the door open, a tool bag on the floor. |\n| Thu, Mar 5 | We're open at 7. Cardamom buns are back on Saturday, $4.50, gone by 11. See you then. | A tray of cardamom buns, flour on the counter. |\n| Sat, Mar 7 | Cardamom buns today. $4.50 each. They sell out by 11, so come early. See you at 7. | Close-up of a cardamom bun, split open. |\n| Tue, Mar 10 | Birthday coming up? Custom cakes need 3 days' notice and start at $48. Ask us on your way to work. | A finished custom cake on the counter. |\n| Thu, Mar 12 | Hot cross buns start Tuesday, March 17. $3.75, until Easter. Cardamom buns this Saturday, $4.50. | A hand-written \"Tuesday\" sign next to the empty bun tray. |\n| Sat, Mar 14 | Cardamom buns today, $4.50. Gone by 11. Hot cross buns come Tuesday. See you at 7. | A line at the door early in the morning. |\n| Tue, Mar 17 | Hot cross buns are here. $3.75 each, until Easter. Warm, spiced, and gone by noon. Open 7am. | A tray of hot cross buns straight from the oven. |\n| Thu, Mar 19 | Cake for Sunday? Custom cakes need 3 days' notice, so today is the day to ask. From $48. | A baker piping the edge of a cake. |\n| Sat, Mar 21 | Two buns today. Cardamom, $4.50, gone by 11. Hot cross, $3.75, until Easter. See you at 7. | Both buns side by side on one tray. |\n| Tue, Mar 24 | Hot cross buns, $3.75. One for the walk to work, a few for later. Open 7am. | A paper bag of hot cross buns on the counter. |\n| Thu, Mar 26 | Planning a birthday for next week? Custom cakes start at $48 and need 3 days' notice. Ask us today. | A cake with a hand-lettered name on top. |\n| Sat, Mar 28 | Last cardamom Saturday of March. $4.50, gone by 11. Hot cross buns until Easter. See you at 7. | The last bun on an almost empty tray. |\n\nNotes: March has 13 Tuesdays, Thursdays and Saturdays, so I left out Tuesday, March 31 to keep it at 3 a week. I used the 2026 calendar, where March 3 is a Tuesday. Check \"back Thursday\" in the first post against your real plans."
+},
 "sample": "Sample, made up for testing. Mira and her bakery are fictional.",
 "pdf": "../summaries/kit-month-of-posts.html"
 },
@@ -577,6 +614,24 @@ window.EZ_TPL = {
 "kitOut": "## Voice profile\n\n- **Tone:** Warm, direct, friendly. Plain talk, no frills.\n- **Words I use:** \"Yes, we can,\" \"So sorry,\" \"Come early,\" \"See you then,\" \"Thanks!\" Short facts: \"8 inch, serves 12, $48.\"\n- **Length:** 1 to 3 short sentences. Often fragments.\n- **How I start:** A greeting with a name (\"Hi Jen!\", \"Hey Tom,\") or the answer right away (\"Yes, we can...\", \"So sorry, ...\").\n- **How I end:** A short send-off: \"See you then!\", \"Thanks!\", \"See you at 7.\" Or a quick tip: \"Come early, they go fast.\"\n- **Never:** Long intros, formal phrases, or filler. No hedging.\n\n## Templates\n\n**1) Custom cake**\n\nHi [name]! Yes, we can do a custom cake. We need 3 days' notice, and prices start from $48. Tell me the flavor, size and day you want. Pick up after [time]. See you then!\n\n**2) Holidays**\n\nHi [name]! We're closed Christmas and New Year's Day. [Other holiday: open / hours]. Come early, they go fast. See you then!\n\n**3) Gluten-free**\n\nHi [name]! So sorry, we don't have gluten-free options. Our kitchen uses wheat all day. [Optional: Our [item] is back [day]. See you then!]"
 },
 "lead": "Claude, ChatGPT or Gemini",
+"group": "make",
+"guide": [
+[
+"Replies for other questions",
+"Add 3 more reply templates for: [your next 3 questions]."
+],
+[
+"Test the voice",
+"Now reply to this new message in my voice: [paste a message]."
+],
+[
+"Use it every day",
+"Format the profile so I can paste it into custom instructions."
+]
+],
+"out": {
+"text": "## Voice profile\n\n- **Tone:** Warm, direct, friendly. Plain talk, no frills.\n- **Words I use:** \"Yes, we can,\" \"So sorry,\" \"Come early,\" \"See you then,\" \"Thanks!\" Short facts: \"8 inch, serves 12, $48.\"\n- **Length:** 1 to 3 short sentences. Often fragments.\n- **How I start:** A greeting with a name (\"Hi Jen!\", \"Hey Tom,\") or the answer right away (\"Yes, we can...\", \"So sorry, ...\").\n- **How I end:** A short send-off: \"See you then!\", \"Thanks!\", \"See you at 7.\" Or a quick tip: \"Come early, they go fast.\"\n- **Never:** Long intros, formal phrases, or filler. No hedging.\n\n## Templates\n\n**1) Custom cake**\n\nHi [name]! Yes, we can do a custom cake. We need 3 days' notice, and prices start from $48. Tell me the flavor, size and day you want. Pick up after [time]. See you then!\n\n**2) Holidays**\n\nHi [name]! We're closed Christmas and New Year's Day. [Other holiday: open / hours]. Come early, they go fast. See you then!\n\n**3) Gluten-free**\n\nHi [name]! So sorry, we don't have gluten-free options. Our kitchen uses wheat all day. [Optional: Our [item] is back [day]. See you then!]"
+},
 "sample": "Sample, made up for testing. Mira and her bakery are fictional.",
 "pdf": "../summaries/kit-sounds-like-me.html"
 },
@@ -720,6 +775,24 @@ window.EZ_TPL = {
 "kitOut": "# Bakery Opening: Weekend Helper Guide\n\n## 1) Opening checklist\n\n- [ ] **6:00** Arrive. Turn on the lights.\n- [ ] **6:00** Turn on both ovens and set them to **220**. They take about 20 minutes.\n- [ ] While the ovens heat, take the dough out of the walk-in.\n- [ ] Put the **buns** on the **left** rack to proof. **Not the right rack.** The right rack is for loaves.\n- [ ] Check the walk-in temperature on the door. It should be **under 4**. If it isn't, **text the owner**.\n- [ ] Flush the coffee machine first, then make the coffee.\n- [ ] Get the cash float from the safe. Put **150** in the drawer and **count it**.\n- [ ] Wipe the counter with the **blue** spray. **Not the green.** Green is for floors.\n- [ ] **6:45** Put the buns in the oven. Bake **18 minutes**.\n- [ ] **Rotate at 9.**\n- [ ] **7:00** Put the sign out. **Not before 7.**\n- [ ] If Tom's delivery comes, sign for it and check the flour count.\n\n## 2) Short guide: why each step matters\n\n- **Lights, then ovens at 220 at 6:00.** The ovens need about 20 minutes to heat. Starting them first means they are ready for the buns at 6:45.\n- **Dough out of the walk-in while the ovens heat.** This uses the heating time.\n- **Buns on the left rack, loaves on the right.** The racks are split by product. Putting buns on the right rack mixes them up with the loaves.\n- **Walk-in under 4.** Above 4 is a problem, so you text the owner. Don't wait to see if it fixes itself.\n- **Flush the coffee machine first.** Do this before making any coffee.\n- **Count the 150 float.** Counting it confirms the drawer starts correct.\n- **Blue spray on the counter, green on floors.** The two sprays are for different surfaces. Use the right one.\n- **Buns in at 6:45 for 18 minutes, rotate at 9.** Stick to the times so the buns are baked on schedule.\n- **Sign out at 7, not before.** 7:00 is the opening time for the sign.\n- **Tom's delivery.** Signing for it and checking the flour count records what arrived.\n\n## 3) Questions I didn't answer\n\nThese were not in your transcript, so I did not add them as steps.\n\n1. Is 220 in Celsius or Fahrenheit?\n2. What is \"rotate at 9\"? Is it 9 minutes into the bake, or 9:00 am? (Buns go in at 6:45 and bake 18 minutes, so 9:00 am looks too late. I'm guessing it means 9 minutes.)\n3. Rotate what? The trays?\n4. What is the combination or key for the safe? Who gives it to a new helper?\n5. Is the 150 in dollars? What do you do if the count doesn't match?\n6. What phone number should the helper text about the walk-in? What should they do with the dough or food if it's over 4?\n7. How long does the buns' proofing take, and how do they know the buns are ready for the oven?\n8. Which dough goes in the walk-in? Is there a loaf dough that also needs handling?\n9. When do loaves go in the oven?\n10. What does \"flush\" the coffee machine involve? Is there a button or a cycle?\n11. When should the doors open to customers? Is it at 7 when the sign goes out?\n12. What is the expected flour count, and who do I tell if it's wrong?\n13. What time does Tom's delivery usually arrive, and what else comes with it?\n14. Where are the blue and green sprays kept?\n15. What happens after opening? Are there any closing tasks?"
 },
 "lead": "Claude, ChatGPT or Gemini",
+"group": "make",
+"guide": [
+[
+"Print it",
+"Make the checklist fit one printed page, in big text."
+],
+[
+"Make sure they get it",
+"Add 5 quick questions to check the new person understood."
+],
+[
+"Do the next job too",
+"Now do the same for [closing up]: [paste that memo]."
+]
+],
+"out": {
+"text": "# Bakery Opening: Weekend Helper Guide\n\n## 1) Opening checklist\n\n- [ ] **6:00** Arrive. Turn on the lights.\n- [ ] **6:00** Turn on both ovens and set them to **220**. They take about 20 minutes.\n- [ ] While the ovens heat, take the dough out of the walk-in.\n- [ ] Put the **buns** on the **left** rack to proof. **Not the right rack.** The right rack is for loaves.\n- [ ] Check the walk-in temperature on the door. It should be **under 4**. If it isn't, **text the owner**.\n- [ ] Flush the coffee machine first, then make the coffee.\n- [ ] Get the cash float from the safe. Put **150** in the drawer and **count it**.\n- [ ] Wipe the counter with the **blue** spray. **Not the green.** Green is for floors.\n- [ ] **6:45** Put the buns in the oven. Bake **18 minutes**.\n- [ ] **Rotate at 9.**\n- [ ] **7:00** Put the sign out. **Not before 7.**\n- [ ] If Tom's delivery comes, sign for it and check the flour count.\n\n## 2) Short guide: why each step matters\n\n- **Lights, then ovens at 220 at 6:00.** The ovens need about 20 minutes to heat. Starting them first means they are ready for the buns at 6:45.\n- **Dough out of the walk-in while the ovens heat.** This uses the heating time.\n- **Buns on the left rack, loaves on the right.** The racks are split by product. Putting buns on the right rack mixes them up with the loaves.\n- **Walk-in under 4.** Above 4 is a problem, so you text the owner. Don't wait to see if it fixes itself.\n- **Flush the coffee machine first.** Do this before making any coffee.\n- **Count the 150 float.** Counting it confirms the drawer starts correct.\n- **Blue spray on the counter, green on floors.** The two sprays are for different surfaces. Use the right one.\n- **Buns in at 6:45 for 18 minutes, rotate at 9.** Stick to the times so the buns are baked on schedule.\n- **Sign out at 7, not before.** 7:00 is the opening time for the sign.\n- **Tom's delivery.** Signing for it and checking the flour count records what arrived.\n\n## 3) Questions I didn't answer\n\nThese were not in your transcript, so I did not add them as steps.\n\n1. Is 220 in Celsius or Fahrenheit?\n2. What is \"rotate at 9\"? Is it 9 minutes into the bake, or 9:00 am? (Buns go in at 6:45 and bake 18 minutes, so 9:00 am looks too late. I'm guessing it means 9 minutes.)\n3. Rotate what? The trays?\n4. What is the combination or key for the safe? Who gives it to a new helper?\n5. Is the 150 in dollars? What do you do if the count doesn't match?\n6. What phone number should the helper text about the walk-in? What should they do with the dough or food if it's over 4?\n7. How long does the buns' proofing take, and how do they know the buns are ready for the oven?\n8. Which dough goes in the walk-in? Is there a loaf dough that also needs handling?\n9. When do loaves go in the oven?\n10. What does \"flush\" the coffee machine involve? Is there a button or a cycle?\n11. When should the doors open to customers? Is it at 7 when the sign goes out?\n12. What is the expected flour count, and who do I tell if it's wrong?\n13. What time does Tom's delivery usually arrive, and what else comes with it?\n14. Where are the blue and green sprays kept?\n15. What happens after opening? Are there any closing tasks?"
+},
 "sample": "Sample, made up for testing. Mira and her bakery are fictional.",
 "pdf": "../summaries/kit-memo-to-handbook.html"
 },
@@ -883,6 +956,24 @@ window.EZ_TPL = {
 "note": "Our first version scored 4.0: it picked a step Google Forms already does. We fixed the prompt and tested again."
 },
 "lead": "Claude, ChatGPT or Gemini (free is fine)",
+"group": "make",
+"guide": [
+[
+"Extra safe",
+"Have it email me a summary first, instead of doing anything."
+],
+[
+"Never used Zapier",
+"Explain each setup step like I’ve never opened Zapier."
+],
+[
+"Stay free",
+"Tell me if this fits the free plan, and what would push me over."
+]
+],
+"out": {
+"text": "## 1) Best task to start with\n\n**Confirming cake order requests.** It's your biggest time cost: about 10 a week at 15 minutes each, which is roughly 2.5 hours a week. It's the same steps every time. It also fits your free plan, because 10 orders a week is about 40 tasks a month, well under the 100 limit.\n\nI'd skip the other two for now:\n- **Flour:** it's only one task a week, and ordering means paying, which this setup can't do.\n- **Instagram:** it needs your creative input each time.\n\n## 2) \"When this happens\" → \"do this\"\n\n**When this happens:** a new answer arrives in your cake order Google Form. (Zapier watches the form's response sheet in Google Sheets, so the trigger is \"New Spreadsheet Row\" in Google Sheets.)\n\n**Do this:** create a **Gmail draft** to that customer. It confirms their order using the details they entered, and it waits in your Drafts folder for you to check and send.\n\nYou don't need a step that copies details into your order sheet. Google Forms already saves each answer to a sheet, so you can use that sheet as your order sheet. Zapier never sends the email. You read each draft, fix anything, and press Send yourself. That takes about 1 minute instead of 15.\n\n## 3) Paste this into Zapier Copilot\n\n> When a new row is added in my Google Sheet \"Cake Orders (Form responses 1)\", create a draft in Gmail. Do not send it. Address the draft to the email in the customer's email column. Use the subject \"Your cake order request: [cake type/date]\". The body should say: \"Hi [name], thanks for your order request! Here is what I have: [cake type], [flavor], [servings], [pickup/delivery date], [notes]. I'll confirm the price and availability shortly. Thank you! [My name]\". Use the matching columns from the sheet for each bracket.\n\nBefore you paste it, change the sheet name and the bracket labels to match your form's real column headings. Also swap in your own name and wording.\n\n## 4) How to test it\n\n1. In Zapier, turn the Zap on only after the test step below works.\n2. Submit your own cake form with your own email address and made-up details, such as \"Test Cake, vanilla, 12 servings\".\n3. Open the Zap's trigger step and click **Test trigger**. Zapier should find your test row. If it doesn't, wait a minute and try again.\n4. Click **Test action** on the Gmail step. Then open Gmail → **Drafts**. You should see a draft addressed to you with all the details filled in correctly.\n5. Check that nothing was sent. The message should still be a draft, and your Sent folder should be unchanged.\n6. If a detail is blank or in the wrong place, edit the draft template in the Zap so the field matches the right column. Then run the test again.\n7. Delete the test row and the test draft by hand, then turn the Zap on.\n8. For the first week, read every draft before you send it. Zapier Free may check for new rows only every 15 minutes, so a draft can show up a bit late. That's normal.\n\n**Later, if it works well:** you could add a second step that tags the row as \"confirmed\". On the Free plan, though, you only get one action, so stay with the draft for now."
+},
 "sample": "Sample, made up for testing. Mira and her bakery are fictional.",
 "pdf": "../summaries/kit-automate-task.html"
 },
@@ -1070,7 +1161,2124 @@ window.EZ_TPL = {
 "note": "Tested with the same made-up email as the example above."
 },
 "lead": "Claude, ChatGPT or Gemini",
+"group": "jobs",
+"guide": [
+[
+"Say no, nicely",
+"If the answer is no, offer one thing I can do instead."
+],
+[
+"Firm but warm",
+"Be friendly, but don’t leave room to negotiate."
+],
+[
+"Pick from two",
+"Give me a short version and a warmer version."
+]
+],
+"out": {
+"text": "Subject: Re: Photoshoot timing\n\nHi Dana,\n\nHappy to move it! I'm free next Tuesday or Wednesday, so pick whichever suits your new launch date.\n\nOn the price, I'll keep it as quoted. Prep is already done, and the shoot itself will be the same full scope and quality you're expecting.\n\nLet me know which day works, and I'll lock it in.\n\nBest,\n[Your name]"
+},
 "sample": "Sample, made up for testing. Dana and the photoshoot are fictional.",
+"pdf": null
+},
+{
+"id": "summarize",
+"name": "Summarize a document",
+"icon": "doc",
+"promise": "Pull what matters to you out of a long document.",
+"covers": [
+[
+"need",
+"What you need"
+],
+[
+"you",
+"About you"
+],
+[
+"doc",
+"The document"
+],
+[
+"shape",
+"Shape"
+]
+],
+"fields": [
+{
+"key": "need",
+"label": "What you need to know",
+"hint": "Not “summarize”: what do you need from it?",
+"ex": "what changes for me and what I have to do",
+"covers": "need",
+"multi": false
+},
+{
+"key": "you",
+"label": "About you",
+"hint": "So it picks what matters to you.",
+"ex": "part-time (24 hours a week), I live 12 miles away, I usually drive.",
+"covers": "you",
+"multi": false
+},
+{
+"key": "doc",
+"label": "Paste the document",
+"hint": "The whole thing. Long is fine.",
+"ex": "NEW HYBRID WORK POLICY (effective March 2, 2027)\nAll full-time staff will work in the office Tuesday, Wednesday and Thursday. Mondays and Fridays are optional remote days. Part-time staff (under 30 hours a week) must be in the office on at least two of the three core days, chosen with their manager by February 15, 2027. Desk booking moves to the Spaces app; bookings open 7 days ahead and unclaimed desks are released at 10:00 a.m. The parking stipend rises from $40 to $65 a month for staff who come in three or more days a week. Staff who live more than 50 miles away may apply for an exception through HR by February 1, 2027. Home-office equipment purchased under the old policy stays with the employee. The monthly internet allowance of $30 ends for full-time staff but continues for part-time staff. Managers will review attendance quarterly; the first review is in June 2027. Questions go to hr@example.com.",
+"covers": "doc",
+"multi": true
+},
+{
+"key": "shape",
+"label": "How you want it back",
+"hint": "",
+"ex": "5 bullets max, then “What I must do, by when”.",
+"covers": "shape",
+"multi": false
+}
+],
+"brief": [
+[
+"goal",
+"Tell me {need}."
+],
+[
+"who_its_for",
+"Me: {you}"
+],
+[
+"context",
+"{doc}"
+],
+[
+"format",
+"{shape}"
+],
+[
+"rules",
+"Quote dates and dollar amounts exactly. Say “not stated” if something isn’t in it."
+]
+],
+"kit": null,
+"tools": [
+[
+"Claude",
+"Free",
+"Paste the brief into a new chat."
+],
+[
+"ChatGPT",
+"Free",
+"Same brief works."
+],
+[
+"Gemini",
+"Free",
+"Same brief works."
+]
+],
+"stuck": [
+[
+"It’s too long",
+"Say “Half as long. Keep only what changes for me.”"
+],
+[
+"It said something that isn’t there",
+"Say “Quote the line that says that.” If it can’t, it isn’t there."
+]
+],
+"privacy": "Take out names and account numbers first. For work documents, check your company allows it.",
+"time": "5 min",
+"cost": "Free",
+"steps": [
+{
+"t": "Paste your brief",
+"d": "Open Claude, ChatGPT or Gemini. Paste the whole brief as your first message and send.",
+"ok": "You get the whole thing back in one answer."
+},
+{
+"t": "Check one fact",
+"d": "Pick one date or number in the answer and find it in the original.",
+"ok": "It matches word for word."
+},
+{
+"t": "Ask what you missed",
+"d": "Send:",
+"p": "What in this document affects me that I didn’t ask about?",
+"ok": "You learn one thing you didn’t think to ask."
+}
+],
+"where": null,
+"proof": {
+"kitScore": 4.8,
+"plainScore": 3.5,
+"winner": "template",
+"reason": "The template answer is tailored to the part-time employee (2 days, parking only at 3+ days, internet allowance kept, Feb 15 action) with an action list, while the plain answer is a generic summary that leaves the reader to work out what applies.",
+"plainAsk": "Summarize this:",
+"plainOut": "**Summary: New hybrid work policy (effective March 2, 2027)**\n\n**Schedule**\n- Full-time staff: in the office Tuesday, Wednesday and Thursday. Monday and Friday are optional remote days.\n- Part-time staff (under 30 hours a week): in the office at least two of the three core days. They choose the days with their manager by **February 15, 2027**.\n\n**Desks and perks**\n- Desk booking moves to the Spaces app. Bookings open 7 days ahead, and unclaimed desks are released at 10:00 a.m.\n- The parking stipend rises from $40 to $65 a month for staff who come in three or more days a week.\n- The $30 monthly internet allowance ends for full-time staff. Part-time staff keep it.\n- Home-office equipment bought under the old policy stays with the employee.\n\n**Exceptions and review**\n- Staff who live more than 50 miles away can apply to HR for an exception by **February 1, 2027**.\n- Managers will review attendance quarterly. The first review is in June 2027.\n\n**Questions:** hr@example.com\n\n**Key dates:** Feb 1 (exception deadline), Feb 15 (part-time day selection), Mar 2 (policy starts), June 2027 (first attendance review).",
+"kitOut": "**What changes for you**\n\n- **Office days:** You must be in the office at least two of the three core days (Tuesday, Wednesday, Thursday). You choose which two with your manager. The policy takes effect March 2, 2027. Mondays and Fridays are optional remote days.\n- **Desk booking:** Desks are booked in the Spaces app. Bookings open 7 days ahead, and unclaimed desks are released at 10:00 a.m. The policy doesn't say whether part-time staff get a fixed desk (not stated).\n- **Parking:** The stipend rises from $40 to $65 a month, but only for staff who come in three or more days a week. If you're in just your two minimum days, the policy doesn't say you'd get any stipend (not stated). You'd need to come in all three core days to qualify for $65.\n- **Internet allowance:** The $30 monthly allowance ends for full-time staff but continues for part-time staff, so you keep it. Home-office equipment bought under the old policy also stays with you.\n- **Not relevant to you, with one new check:** The distance exception is for staff who live more than 50 miles away, and you live 12 miles away. Managers will review attendance quarterly, and the first review is in June 2027.\n\n**What I must do, by when**\n\n- **By February 15, 2027:** Agree with your manager which two (or three) of Tuesday, Wednesday and Thursday you'll be in the office. If you want the $65 parking stipend, pick all three.\n- **Before March 2, 2027:** Get set up on the Spaces app so you can book desks from your first office day.\n- **By February 1, 2027:** Nothing. The exception deadline doesn't apply to you.\n- **Questions:** Email hr@example.com. Ask them what the policy leaves unstated: whether you get the parking stipend on two days, and whether part-time staff get fixed desks.",
+"note": null
+},
+"lead": "Claude, ChatGPT or Gemini",
+"group": "jobs",
+"guide": [
+[
+"Just the deadlines",
+"Start with every date and deadline, in order."
+],
+[
+"Explain it simply",
+"Explain it like I’m new to this. Define any jargon in one line."
+],
+[
+"Prove it",
+"Under each bullet, quote the sentence it came from."
+]
+],
+"out": {
+"text": "**What changes for you**\n\n- **Office days:** You must be in the office at least two of the three core days (Tuesday, Wednesday, Thursday). You choose which two with your manager. The policy takes effect March 2, 2027. Mondays and Fridays are optional remote days.\n- **Desk booking:** Desks are booked in the Spaces app. Bookings open 7 days ahead, and unclaimed desks are released at 10:00 a.m. The policy doesn't say whether part-time staff get a fixed desk (not stated).\n- **Parking:** The stipend rises from $40 to $65 a month, but only for staff who come in three or more days a week. If you're in just your two minimum days, the policy doesn't say you'd get any stipend (not stated). You'd need to come in all three core days to qualify for $65.\n- **Internet allowance:** The $30 monthly allowance ends for full-time staff but continues for part-time staff, so you keep it. Home-office equipment bought under the old policy also stays with you.\n- **Not relevant to you, with one new check:** The distance exception is for staff who live more than 50 miles away, and you live 12 miles away. Managers will review attendance quarterly, and the first review is in June 2027.\n\n**What I must do, by when**\n\n- **By February 15, 2027:** Agree with your manager which two (or three) of Tuesday, Wednesday and Thursday you'll be in the office. If you want the $65 parking stipend, pick all three.\n- **Before March 2, 2027:** Get set up on the Spaces app so you can book desks from your first office day.\n- **By February 1, 2027:** Nothing. The exception deadline doesn't apply to you.\n- **Questions:** Email hr@example.com. Ask them what the policy leaves unstated: whether you get the parking stipend on two days, and whether part-time staff get fixed desks."
+},
+"sample": "Sample, made up for testing. The people and details are fictional.",
+"pdf": null
+},
+{
+"id": "meeting-actions",
+"name": "Meeting notes into actions",
+"icon": "list",
+"promise": "Turn messy notes into who does what, by when.",
+"covers": [
+[
+"goal",
+"What it’s for"
+],
+[
+"notes",
+"Your notes"
+],
+[
+"shape",
+"Shape"
+]
+],
+"fields": [
+{
+"key": "goal",
+"label": "What you want back",
+"hint": "",
+"ex": "a to-do list we can share",
+"covers": "goal",
+"multi": false
+},
+{
+"key": "notes",
+"label": "Paste your notes",
+"hint": "Messy is fine. Typos too.",
+"ex": "mtg w/ Priya, Leo, Sam re: spring fundraiser\n- venue: Leo calling church hall + library, need answer before we print anything\n- flyers - Sam designs, print by mar 1?\n- budget cap 800\n- Priya emails last yr donors (list in drive)\n- need someone for food permits?? nobody took it\n- next mtg thurs",
+"covers": "notes",
+"multi": true
+},
+{
+"key": "shape",
+"label": "How you want it laid out",
+"hint": "",
+"ex": "A table: task, owner, due date. Then one line for the next meeting.",
+"covers": "shape",
+"multi": false
+}
+],
+"brief": [
+[
+"goal",
+"Turn my notes into {goal}."
+],
+[
+"context",
+"{notes}"
+],
+[
+"format",
+"{shape}"
+],
+[
+"rules",
+"Flag any task with no owner or no date. Don’t invent owners or dates."
+]
+],
+"kit": null,
+"tools": [
+[
+"Claude",
+"Free",
+"Paste the brief into a new chat."
+],
+[
+"ChatGPT",
+"Free",
+"Same brief works."
+],
+[
+"Gemini",
+"Free",
+"Same brief works."
+]
+],
+"stuck": [
+[
+"It guessed an owner",
+"Say “Remove every owner I didn’t write. Mark them missing.”"
+],
+[
+"The table won’t paste nicely",
+"Say “Give it as a plain list instead, one task per line.”"
+]
+],
+"privacy": "Take out names, phone numbers and anything private before you paste.",
+"time": "5 min",
+"cost": "Free",
+"steps": [
+{
+"t": "Paste your brief",
+"d": "Open Claude, ChatGPT or Gemini. Paste the whole brief as your first message and send.",
+"ok": "You get the whole thing back in one answer."
+},
+{
+"t": "Fill the gaps",
+"d": "Decide the missing owners and dates, then send:",
+"p": "Here are the missing owners and dates: [type them]. Update the table.",
+"ok": "Every row has a name and a date."
+},
+{
+"t": "Send it to the group",
+"d": "Copy the table into your email or group chat.",
+"ok": "Everyone knows their task."
+}
+],
+"where": null,
+"proof": {
+"kitScore": 4.3,
+"plainScore": 4.3,
+"winner": "tie",
+"reason": "The template answer has the task/owner/due table with flags but invents a separate unowned print task, while the plain answer matches the notes (Sam owns flyers, print Mar 1) but has no due column.",
+"plainAsk": "Clean up these meeting notes:",
+"plainOut": "# Spring Fundraiser Planning Meeting\n\n**Attendees:** Priya, Leo, Sam\n**Next meeting:** Thursday\n\n## Decisions\n- Budget cap: $800\n\n## Action items\n| Owner | Task | Notes |\n|---|---|---|\n| Leo | Call the church hall and the library about the venue | We need an answer before anything is printed |\n| Sam | Design the flyers | Target print date: March 1 (to be confirmed) |\n| Priya | Email last year's donors | The list is in the Drive |\n| **Unassigned** | Food permits | Nobody took this one. Please assign it at Thursday's meeting, or sooner. |\n\n## Open questions\n- Which venue will we use? Leo's answer decides this, and the flyers depend on it.\n- Is March 1 the right print date? It needs to be confirmed, and it depends on the venue.\n- Who will handle food permits?",
+"kitOut": "# Spring Fundraiser: To-Do List\n\nMeeting with Priya, Leo, and Sam\n\n| Task | Owner | Due date |\n|---|---|---|\n| Call the church hall and the library about the venue. We need an answer before anything is printed. | Leo | **No date set.** It has to come before printing. |\n| Design the flyers | Sam | **No date set** |\n| Print the flyers | **No owner** (Sam is designing, but nobody said who prints) | Mar 1 (Sam's note had a question mark, so confirm it) |\n| Email last year's donors (list is in the Drive) | Priya | **No date set** |\n| Get the food permits | **No owner.** Nobody took it. | **No date set** |\n| Stay within the $800 budget cap | **Whole team.** This is a limit, not a task. | n/a |\n\n**Flags**\n- **No owner:** printing the flyers, and the food permits.\n- **No date:** the venue calls, flyer design, the donor email, and the food permits.\n- **Dependency:** the venue answer comes first. Flyers shouldn't be printed until Leo hears back, so the Mar 1 print date depends on it.\n\n**Next meeting:** Thursday (no time or place was noted).",
+"note": null
+},
+"lead": "Claude, ChatGPT or Gemini",
+"group": "jobs",
+"guide": [
+[
+"A message for the team",
+"Then write a short group-chat message with each person’s tasks."
+],
+[
+"Only my tasks",
+"Then list only the tasks for [your name], with dates."
+],
+[
+"What we didn’t decide",
+"Then list the decisions we still need to make."
+]
+],
+"out": {
+"text": "# Spring Fundraiser: To-Do List\n\nMeeting with Priya, Leo, and Sam\n\n| Task | Owner | Due date |\n|---|---|---|\n| Call the church hall and the library about the venue. We need an answer before anything is printed. | Leo | **No date set.** It has to come before printing. |\n| Design the flyers | Sam | **No date set** |\n| Print the flyers | **No owner** (Sam is designing, but nobody said who prints) | Mar 1 (Sam's note had a question mark, so confirm it) |\n| Email last year's donors (list is in the Drive) | Priya | **No date set** |\n| Get the food permits | **No owner.** Nobody took it. | **No date set** |\n| Stay within the $800 budget cap | **Whole team.** This is a limit, not a task. | n/a |\n\n**Flags**\n- **No owner:** printing the flyers, and the food permits.\n- **No date:** the venue calls, flyer design, the donor email, and the food permits.\n- **Dependency:** the venue answer comes first. Flyers shouldn't be printed until Leo hears back, so the Mar 1 print date depends on it.\n\n**Next meeting:** Thursday (no time or place was noted)."
+},
+"sample": "Sample, made up for testing. The people and details are fictional.",
+"pdf": null
+},
+{
+"id": "plan-week",
+"name": "Plan your week",
+"icon": "cal",
+"promise": "Fit the work that matters into a real week.",
+"covers": [
+[
+"goal",
+"The goal"
+],
+[
+"fixed",
+"Fixed times"
+],
+[
+"work",
+"The work"
+],
+[
+"energy",
+"Your energy"
+],
+[
+"shape",
+"Shape"
+],
+[
+"limits",
+"Limits"
+]
+],
+"fields": [
+{
+"key": "goal",
+"label": "What the week must get done",
+"hint": "",
+"ex": "finish the grant report by Friday 5pm and don’t work evenings",
+"covers": "goal",
+"multi": false
+},
+{
+"key": "fixed",
+"label": "Your fixed times",
+"hint": "Work hours, meetings, pickups.",
+"ex": "Work 9–5 Mon–Fri. Fixed: team meeting Mon 10–11, dentist Wed 2–3, kid pickup 4:30 daily.",
+"covers": "fixed",
+"multi": true
+},
+{
+"key": "work",
+"label": "The work, and how long it takes",
+"hint": "Guess the hours. Note what you’re waiting on.",
+"ex": "Grant report needs about 8 hours: draft, numbers from Jo (she sends Tue), final review.",
+"covers": "work",
+"multi": true
+},
+{
+"key": "energy",
+"label": "When you focus best",
+"hint": "",
+"ex": "mornings",
+"covers": "energy",
+"multi": false
+},
+{
+"key": "shape",
+"label": "How you want the plan",
+"hint": "",
+"ex": "A day-by-day table: time block and task. Then 3 risks.",
+"covers": "shape",
+"multi": false
+},
+{
+"key": "limits",
+"label": "Your limits",
+"hint": "",
+"ex": "No work after 5. Put the hardest work in mornings.",
+"covers": "limits",
+"multi": false
+}
+],
+"brief": [
+[
+"goal",
+"Plan my week so I {goal}."
+],
+[
+"context",
+"{fixed} {work} I focus best in {energy}."
+],
+[
+"format",
+"{shape}"
+],
+[
+"rules",
+"{limits}"
+]
+],
+"kit": null,
+"tools": [
+[
+"Claude",
+"Free",
+"Paste the brief into a new chat."
+],
+[
+"ChatGPT",
+"Free",
+"Same brief works."
+],
+[
+"Gemini",
+"Free",
+"Same brief works."
+]
+],
+"stuck": [
+[
+"It packed every hour",
+"Say “Leave one empty hour a day for surprises.”"
+],
+[
+"It ignored my energy",
+"Say “Move the hardest work to [mornings]. Easy tasks after lunch.”"
+]
+],
+"privacy": "Take out names, phone numbers and anything private before you paste.",
+"time": "5 min",
+"cost": "Free",
+"steps": [
+{
+"t": "Paste your brief",
+"d": "Open Claude, ChatGPT or Gemini. Paste the whole brief as your first message and send.",
+"ok": "You get the whole thing back in one answer."
+},
+{
+"t": "Put it in your calendar",
+"d": "Add the blocks to your calendar so the plan is real.",
+"ok": "Each block has a time and a name."
+},
+{
+"t": "Replan midweek",
+"d": "Wednesday went sideways? Send:",
+"p": "Wednesday didn’t go to plan. Here’s what’s left: [type it]. Replan Thursday and Friday.",
+"ok": "The rest of the week still fits."
+}
+],
+"where": null,
+"proof": {
+"kitScore": 4.8,
+"plainScore": 2.5,
+"winner": "template",
+"reason": "The template answer delivers a concrete Mon-Fri plan with the fixed commitments, Jo's Tuesday numbers, a Friday finish and risks, while the plain answer only asks for information and gives no plan.",
+"plainAsk": "Help me plan my week. I have a lot going on.",
+"plainOut": "Happy to help. I can't see your calendar or to-do list, so I need a few things from you first. Answer whatever you can in a line or two, and a messy brain-dump is fine.\n\n1. **What's on your plate?** List everything: work tasks, appointments, errands, social plans, deadlines. Don't sort it yet.\n2. **What's fixed?** Meetings, classes, pickups and anything else with a set time or date.\n3. **What's the most important thing this week?** If only one or two things get done, which ones?\n4. **What are your limits?** Think work hours, energy levels (mornings or evenings?), sleep, and any days that are already packed.\n5. **What do you want to protect?** Exercise, rest, time with people, or a hobby.\n\n## What I'll do with your answers\n\n- Sort everything into **must do**, **should do** and **nice to do**.\n- Put the fixed commitments on the calendar first, then fit the rest around them.\n- Give your hardest tasks your best hours, and group small errands together.\n- Leave buffer time, because plans nearly always run over.\n- Hand you a day-by-day plan, plus a short list of things to drop or move if the week gets too full.\n\n## If you'd rather start now\n\nPaste your list in this format, and I'll build the plan right away:\n\n```\nFixed: Mon 10am dentist, Wed 2pm team meeting...\nTo do: finish report (due Fri), grocery run, call mom...\nWant to protect: gym 3x, Sunday evening off\n```\n\nWhat's on your plate?",
+"kitOut": "# Week plan: grant report due Fri 5pm\n\n**Assumption:** pickup is at 4:30, so your real workday is 9:00 to 4:30. Nothing is scheduled after 5. The report takes about 8 hours, and I've left Friday mostly free as a buffer.\n\n| Day | Time block | Task |\n|---|---|---|\n| **Mon** | 9:00–10:00 | Hardest work first. Outline the report and write the sections that don't need Jo's numbers (the argument and narrative). |\n| | 10:00–11:00 | Team meeting |\n| | 11:00–12:30 | Keep drafting. Leave clearly marked placeholders where numbers go. |\n| | 1:00–4:30 | Other work. **Report time: 2.5 hrs** |\n| **Tue** | 9:00–11:00 | Finish the full draft. This is the hardest writing, so it gets the morning. |\n| | 11:00–12:00 | Message Jo to confirm the numbers are coming. Then do other work. |\n| | 1:00–2:00 | When Jo's numbers arrive, put them in the report. |\n| | 2:00–4:30 | Other work. **Report time: 3 hrs (running total 5.5)** |\n| **Wed** | 9:00–10:30 | Revise the draft around the real numbers. Fix any places where the story and the data don't match. |\n| | 10:30–2:00 | Other work |\n| | 2:00–3:00 | Dentist |\n| | 3:00–4:30 | Other work. **Report time: 1.5 hrs (running total 7)** |\n| **Thu** | 9:00–10:00 | Final review. Read it start to finish with fresh eyes, check the numbers and formatting, and list the fixes. |\n| | 10:00–4:30 | Other work. Make the fixes from your list if you need them. **Report time: 1 hr (total 8)** |\n| **Fri** | 9:00–10:00 | Last read-through and fixes. Submit by **noon**. |\n| | 10:00–4:30 | Other work. The afternoon is free buffer, so Friday 5pm isn't your only margin. |\n\nAll report work sits in the morning, apart from the Tuesday number insertion, which depends on when Jo's numbers arrive.\n\n## 3 risks\n\n1. **Jo's numbers come late or change.** The whole schedule leans on Tuesday. Ask her today for a firm time, even \"by noon Tue\". If they slip, the Wed 9:00 block still works, and Thu and Fri can absorb up to a day of delay. Tell Jo what format you need, so you don't have to reformat the numbers when they arrive.\n2. **The numbers change the story.** If the data is weaker or different than you expect, Wednesday's 1.5 hours may not be enough. Protect it by writing the Monday and Tuesday narrative flexibly. Also use the Thursday review and Friday morning as overflow, since they're already in the plan.\n3. **Mornings get eaten.** Mon 10–11 and the Wed dentist break up your best focus time, and unplanned asks can take over the rest. Block your calendar for the report slots now and mark them busy. If a morning slot is lost, move that work to the next morning rather than to the evening. Because of the 4:30 pickup, it's the afternoons, not the evenings, that you can sacrifice.",
+"note": null
+},
+"lead": "Claude, ChatGPT or Gemini",
+"group": "jobs",
+"guide": [
+[
+"Room to breathe",
+"Leave a 30-minute empty block every afternoon."
+],
+[
+"Straight into my calendar",
+"Give each block as one line: day, start, end, title."
+],
+[
+"A plan B",
+"Say what to drop first if a day goes wrong."
+]
+],
+"out": {
+"text": "# Week plan: grant report due Fri 5pm\n\n**Assumption:** pickup is at 4:30, so your real workday is 9:00 to 4:30. Nothing is scheduled after 5. The report takes about 8 hours, and I've left Friday mostly free as a buffer.\n\n| Day | Time block | Task |\n|---|---|---|\n| **Mon** | 9:00–10:00 | Hardest work first. Outline the report and write the sections that don't need Jo's numbers (the argument and narrative). |\n| | 10:00–11:00 | Team meeting |\n| | 11:00–12:30 | Keep drafting. Leave clearly marked placeholders where numbers go. |\n| | 1:00–4:30 | Other work. **Report time: 2.5 hrs** |\n| **Tue** | 9:00–11:00 | Finish the full draft. This is the hardest writing, so it gets the morning. |\n| | 11:00–12:00 | Message Jo to confirm the numbers are coming. Then do other work. |\n| | 1:00–2:00 | When Jo's numbers arrive, put them in the report. |\n| | 2:00–4:30 | Other work. **Report time: 3 hrs (running total 5.5)** |\n| **Wed** | 9:00–10:30 | Revise the draft around the real numbers. Fix any places where the story and the data don't match. |\n| | 10:30–2:00 | Other work |\n| | 2:00–3:00 | Dentist |\n| | 3:00–4:30 | Other work. **Report time: 1.5 hrs (running total 7)** |\n| **Thu** | 9:00–10:00 | Final review. Read it start to finish with fresh eyes, check the numbers and formatting, and list the fixes. |\n| | 10:00–4:30 | Other work. Make the fixes from your list if you need them. **Report time: 1 hr (total 8)** |\n| **Fri** | 9:00–10:00 | Last read-through and fixes. Submit by **noon**. |\n| | 10:00–4:30 | Other work. The afternoon is free buffer, so Friday 5pm isn't your only margin. |\n\nAll report work sits in the morning, apart from the Tuesday number insertion, which depends on when Jo's numbers arrive.\n\n## 3 risks\n\n1. **Jo's numbers come late or change.** The whole schedule leans on Tuesday. Ask her today for a firm time, even \"by noon Tue\". If they slip, the Wed 9:00 block still works, and Thu and Fri can absorb up to a day of delay. Tell Jo what format you need, so you don't have to reformat the numbers when they arrive.\n2. **The numbers change the story.** If the data is weaker or different than you expect, Wednesday's 1.5 hours may not be enough. Protect it by writing the Monday and Tuesday narrative flexibly. Also use the Thursday review and Friday morning as overflow, since they're already in the plan.\n3. **Mornings get eaten.** Mon 10–11 and the Wed dentist break up your best focus time, and unplanned asks can take over the rest. Block your calendar for the report slots now and mark them busy. If a morning slot is lost, move that work to the next morning rather than to the evening. Because of the 4:30 pickup, it's the afternoons, not the evenings, that you can sacrifice."
+},
+"sample": "Sample, made up for testing. The people and details are fictional.",
+"pdf": null
+},
+{
+"id": "social-post",
+"name": "One post in your voice",
+"icon": "chat",
+"promise": "Write one post that sounds like you and uses your facts.",
+"covers": [
+[
+"what",
+"What it’s about"
+],
+[
+"who",
+"Who follows you"
+],
+[
+"facts",
+"The facts"
+],
+[
+"voice",
+"Your voice"
+],
+[
+"format",
+"Platform and length"
+],
+[
+"avoid",
+"Don’t say"
+]
+],
+"fields": [
+{
+"key": "what",
+"label": "What the post announces",
+"hint": "",
+"ex": "our new cardamom buns",
+"covers": "what",
+"multi": false
+},
+{
+"key": "who",
+"label": "Who follows you",
+"hint": "",
+"ex": "Locals who stop by on the way to work.",
+"covers": "who",
+"multi": false
+},
+{
+"key": "facts",
+"label": "The facts",
+"hint": "What, when, price.",
+"ex": "Saturdays only, from 8am, $4.50 each, made with real cardamom from a Swedish recipe my grandmother used. They usually sell out by 11.",
+"covers": "facts",
+"multi": true
+},
+{
+"key": "past",
+"label": "Paste one past post you liked",
+"hint": "Its voice is the example AI copies.",
+"ex": "Rye loaves are back. Crusty outside, soft inside, gone by noon. See you at 7.",
+"covers": "voice",
+"multi": true
+},
+{
+"key": "format",
+"label": "Where, and how long",
+"hint": "",
+"ex": "Instagram caption, under 40 words, no hashtags.",
+"covers": "format",
+"multi": false
+},
+{
+"key": "avoid",
+"label": "Words to never use",
+"hint": "",
+"ex": "No emojis. Don’t say “indulge”, “mouthwatering” or “treat yourself”.",
+"covers": "avoid",
+"multi": false
+}
+],
+"brief": [
+[
+"goal",
+"Announce {what}."
+],
+[
+"who_its_for",
+"{who}"
+],
+[
+"context",
+"{facts}"
+],
+[
+"example",
+"A past post: “{past}”"
+],
+[
+"format",
+"{format}"
+],
+[
+"rules",
+"{avoid}"
+]
+],
+"kit": null,
+"tools": [
+[
+"Claude",
+"Free",
+"Paste the brief into a new chat."
+],
+[
+"ChatGPT",
+"Free",
+"Same brief works."
+],
+[
+"Gemini",
+"Free",
+"Same brief works."
+]
+],
+"stuck": [
+[
+"It sounds like an ad",
+"Paste 2 more of your real posts and say “Match these.”"
+],
+[
+"It added emojis anyway",
+"Say “Remove every emoji and hashtag.”"
+]
+],
+"privacy": "Take out names, phone numbers and anything private before you paste.",
+"time": "5 min",
+"cost": "Free",
+"steps": [
+{
+"t": "Paste your brief",
+"d": "Open Claude, ChatGPT or Gemini. Paste the whole brief as your first message and send.",
+"ok": "You get the whole thing back in one answer."
+},
+{
+"t": "Pick and tweak",
+"d": "Change one word if you like, then post it yourself.",
+"ok": "Every fact is true."
+},
+{
+"t": "Want a month of them?",
+"d": "Use the A month of posts template next. It takes this same voice."
+}
+],
+"where": null,
+"proof": {
+"kitScore": 5.0,
+"plainScore": 2.3,
+"winner": "template",
+"reason": "The template answer is a ready-to-post caption of about 30 words with no emoji or hashtags that includes all the required details (Saturdays from 8am, $4.50, grandmother's Swedish recipe, gone by 11), while the plain answer uses emojis and hashtags, runs long.",
+"plainAsk": "Write an Instagram post for my bakery’s new cardamom buns.",
+"plainOut": "Here's an Instagram post you can use. I didn't have your bakery's name, prices or hours, so I left placeholders for them.\n\n---\n\n**Caption:**\n\nCardamom buns are here. 🤎\n\nSoft, buttery dough. Freshly ground cardamom. A sweet, spiced swirl in every bite. They're baked fresh each morning, and they smell as good as they taste.\n\nCome early, because they won't last long.\n\n📍 [Bakery name], [address]\n🕖 [Hours]\n💰 [Price] each, or [price] for a box of 4\n\nTag the friend you'd share one with (or don't, and keep both). 😉\n\n#cardamombuns #freshbaked #localbakery #bakerylove #pastrylover #[yourcity]eats #supportlocal #morningtreat\n\n---\n\n**Photo ideas:**\n- A close-up of a bun being pulled apart, so the swirl shows.\n- A tray of buns fresh out of the oven, with steam or morning light.\n- A hand holding one bun next to a coffee.\n\n**Shorter version (for Stories or a Reel):**\n\nNew at [Bakery name]: cardamom buns. Warm, spiced and baked fresh daily. Come get one before they sell out. 🤎\n\n---\n\nIf you give me your bakery's name, location, price, tone (cozy, playful or upscale) and whether the buns are seasonal, I can tailor this further.",
+"kitOut": "Cardamom buns, Saturdays only, from 8am. $4.50 each, made with real cardamom from my grandmother's Swedish recipe. Grab one on your way to work. They're usually gone by 11.",
+"note": null
+},
+"lead": "Claude, ChatGPT or Gemini",
+"group": "jobs",
+"guide": [
+[
+"Options to pick from",
+"Give me 3 versions: one short, one funny, one plain."
+],
+[
+"A photo idea",
+"Also suggest one photo I could take with my phone."
+],
+[
+"Another platform",
+"Then rewrite it for Facebook, a little longer and friendlier."
+]
+],
+"out": {
+"text": "Cardamom buns, Saturdays only, from 8am. $4.50 each, made with real cardamom from my grandmother's Swedish recipe. Grab one on your way to work. They're usually gone by 11."
+},
+"sample": "Sample, made up for testing. The people and details are fictional.",
+"pdf": null
+},
+{
+"id": "compare-decide",
+"name": "Compare and decide",
+"icon": "scale",
+"promise": "Lay out your options and get one clear pick.",
+"covers": [
+[
+"decision",
+"The decision"
+],
+[
+"options",
+"The options"
+],
+[
+"musts",
+"Your must-haves"
+]
+],
+"fields": [
+{
+"key": "decision",
+"label": "What you’re choosing",
+"hint": "",
+"ex": "the best apartment for me",
+"covers": "decision",
+"multi": false
+},
+{
+"key": "options",
+"label": "Paste the options and their facts",
+"hint": "Prices, times, what’s included.",
+"ex": "Option A: 1-bed, $1,650/mo, 25 min commute by train, in-unit laundry, no parking, 12-month lease.\nOption B: 2-bed, $1,900/mo, 40 min commute by car, laundry in building, 1 parking spot, 12-month lease.\nOption C: studio, $1,350/mo, 10 min walk to work, no laundry (laundromat 2 blocks), no parking, 6-month lease.",
+"covers": "options",
+"multi": true
+},
+{
+"key": "musts",
+"label": "Your must-haves, most important first",
+"hint": "The order is what makes the pick.",
+"ex": "1) under $1,700 a month, 2) commute under 30 minutes, 3) laundry at home. I don’t own a car.",
+"covers": "musts",
+"multi": true
+}
+],
+"brief": [
+[
+"goal",
+"Pick {decision}."
+],
+[
+"context",
+"{options}"
+],
+[
+"rules",
+"My must-haves, in order: {musts}"
+],
+[
+"format",
+"A table comparing them on my must-haves, then one recommendation and why."
+]
+],
+"kit": null,
+"tools": [
+[
+"Claude",
+"Free",
+"Paste the brief into a new chat."
+],
+[
+"ChatGPT",
+"Free",
+"Same brief works."
+],
+[
+"Gemini",
+"Free",
+"Same brief works."
+]
+],
+"stuck": [
+[
+"It won’t pick one",
+"Say “You must pick one. Then say what would change your mind.”"
+],
+[
+"It added facts I didn’t give",
+"Say “Use only my facts. Mark anything else as unknown.”"
+]
+],
+"privacy": "Keep account numbers and addresses out.",
+"time": "5 min",
+"cost": "Free",
+"steps": [
+{
+"t": "Paste your brief",
+"d": "Open Claude, ChatGPT or Gemini. Paste the whole brief as your first message and send.",
+"ok": "You get the whole thing back in one answer."
+},
+{
+"t": "Check the table",
+"d": "Make sure every number in the table matches what you pasted.",
+"ok": "Nothing new appeared."
+},
+{
+"t": "Sleep on it",
+"d": "Still unsure? Send:",
+"p": "What would have to be true for the second-best option to win?",
+"ok": "You know what would change your mind."
+}
+],
+"where": null,
+"proof": {
+"kitScore": 5.0,
+"plainScore": 2.5,
+"winner": "template",
+"reason": "The template answer checks each apartment against the ranked must-haves and clearly recommends Option A without inventing facts, while the plain answer ignores the must-haves, makes up cost estimates, and gives mixed advice (any of the three).",
+"plainAsk": "Which of these apartments should I pick?",
+"plainOut": "**Short answer: Option A, unless you own a car you can't live without. Then it's B.**\n\nI don't know your budget, whether you have a car, or how long you plan to stay. I've assumed no car and a normal budget. The reasoning below shows where that changes the answer.\n\n## Real monthly cost\n\n| | A | B | C |\n|---|---|---|---|\n| Rent | $1,650 | $1,900 | $1,350 |\n| Laundry | $0 | about $0 to $30 (in building) | about $40 to $60 (laundromat, plus your time) |\n| Commute | train pass (roughly $100 to $200, depending on your city) | gas, parking at work, wear on the car (often $200 or more) | $0 |\n| **Rough total** | **about $1,750 to $1,850** | **about $2,100 or more** | **about $1,400 to $1,410** |\n\nThe commute figures are guesses. Plug in your real train fare and your real parking and gas costs.\n\n## How each one fits\n\n**A: 1-bed, $1,650, 25 min train, in-unit laundry.**\n- You get a separate bedroom, laundry at home, and a commute you can read or relax on.\n- The cost is about $300 a month more than C, and there's no parking.\n- It's the best balance if you don't drive much.\n\n**B: 2-bed, $1,900, 40 min drive, parking.**\n- It only makes sense if you need the second bedroom (roommate, partner, home office, kid) or you must have a car.\n- If you split it with a roommate, your share is about $950 and it becomes the cheapest option by far.\n- If you live alone, you pay the most, have the longest commute, and drive that commute every day.\n\n**C: studio, $1,350, 10 min walk, no laundry, 6-month lease.**\n- It's the cheapest, and it has the best commute. Losing 40 minutes of round-trip commuting each day adds up to about 3 hours a week, compared with A.\n- The downsides are a small space, hauling laundry, and a 6-month lease. The short lease is good if you're unsure about the city or job. It's bad if you hate moving, because the rent may go up at renewal.\n- Over a year, C saves roughly $4,000 or more compared with A.\n\n## How to decide\n\n- **Pick C** if you want to save money, you may move or change jobs within a year, and you can live in one room.\n- **Pick A** if you want a real bedroom and easy laundry, and you're fine paying about $300 a month more than C.\n- **Pick B** only if you need two bedrooms or a car, or you'll split the rent.\n\n## Before you sign, check\n1. Does A or B charge extra for utilities or fees? Do any of them include internet?\n2. What is the actual cost of the monthly train pass?\n3. Is the building for C quiet and safe at night when you walk home from the laundromat?\n4. What does C's rent become after the first 6 months?\n\nIf you tell me your budget, whether you have a car, and whether you'll have a roommate, I can narrow this to one pick.",
+"kitOut": "| Must-have (in your order) | A: 1-bed | B: 2-bed | C: Studio |\n|---|---|---|---|\n| 1) Under $1,700/mo | Yes ($1,650) | No ($1,900) | Yes ($1,350) |\n| 2) Commute under 30 min | Yes (25 min train) | No (40 min by car, and you don't own one) | Yes (10 min walk) |\n| 3) Laundry at home | Yes (in-unit) | Partly (in building, not in your unit) | No (laundromat 2 blocks away) |\n| **Must-haves met** | **3 of 3** | **0 of 3** (laundry only partly) | **2 of 3** |\n\nOther differences: B's parking spot is no use to you without a car. C has a 6-month lease, which is flexible but means a possible rent increase or a move sooner. A and B have 12-month leases.\n\n**Recommendation: Option A.**\n\nIt is the only apartment that meets all three must-haves. It costs $1,650, which is $50 under your cap. The 25-minute train commute fits your limit, and the in-unit laundry covers your third requirement. Option B fails your top two must-haves and its main perk, parking, doesn't help you. Option C is cheaper and has the best commute, but it misses laundry, your third must-have.\n\nTwo things to check before you sign:\n- The 25 minutes should be door to door, including the walk to the station and the wait. If it really takes 30 minutes or more, it fails your commute rule.\n- Confirm the exact rent and any fees. A's $50 margin is small, so added fees could push you over $1,700.\n\nIf the commute turns out to be slower than listed, C is the fallback, since it is the best of the other two on your must-haves.",
+"note": null
+},
+"lead": "Claude, ChatGPT or Gemini",
+"group": "jobs",
+"guide": [
+[
+"Argue the other side",
+"Then make the best case for the option you didn’t pick."
+],
+[
+"What I’m missing",
+"List 3 questions I should ask before I decide."
+],
+[
+"If it’s close",
+"If two options are close, say so, and tell me what would tip it."
+]
+],
+"out": {
+"text": "| Must-have (in your order) | A: 1-bed | B: 2-bed | C: Studio |\n|---|---|---|---|\n| 1) Under $1,700/mo | Yes ($1,650) | No ($1,900) | Yes ($1,350) |\n| 2) Commute under 30 min | Yes (25 min train) | No (40 min by car, and you don't own one) | Yes (10 min walk) |\n| 3) Laundry at home | Yes (in-unit) | Partly (in building, not in your unit) | No (laundromat 2 blocks away) |\n| **Must-haves met** | **3 of 3** | **0 of 3** (laundry only partly) | **2 of 3** |\n\nOther differences: B's parking spot is no use to you without a car. C has a 6-month lease, which is flexible but means a possible rent increase or a move sooner. A and B have 12-month leases.\n\n**Recommendation: Option A.**\n\nIt is the only apartment that meets all three must-haves. It costs $1,650, which is $50 under your cap. The 25-minute train commute fits your limit, and the in-unit laundry covers your third requirement. Option B fails your top two must-haves and its main perk, parking, doesn't help you. Option C is cheaper and has the best commute, but it misses laundry, your third must-have.\n\nTwo things to check before you sign:\n- The 25 minutes should be door to door, including the walk to the station and the wait. If it really takes 30 minutes or more, it fails your commute rule.\n- Confirm the exact rent and any fees. A's $50 margin is small, so added fees could push you over $1,700.\n\nIf the commute turns out to be slower than listed, C is the fallback, since it is the best of the other two on your must-haves."
+},
+"sample": "Sample, made up for testing. The people and details are fictional.",
+"pdf": null
+},
+{
+"id": "writing-feedback",
+"name": "Feedback on your writing",
+"icon": "pen",
+"promise": "Get 3 fixes, not a rewrite.",
+"covers": [
+[
+"goal",
+"What it must do"
+],
+[
+"reader",
+"Who reads it"
+],
+[
+"text",
+"Your writing"
+],
+[
+"facts",
+"Facts you left out"
+],
+[
+"shape",
+"Shape"
+]
+],
+"fields": [
+{
+"key": "goal",
+"label": "What your writing must do",
+"hint": "",
+"ex": "Get an interview for a Program Coordinator job.",
+"covers": "goal",
+"multi": false
+},
+{
+"key": "reader",
+"label": "Who will read it",
+"hint": "",
+"ex": "A hiring manager at a nonprofit reading 100 cover letters.",
+"covers": "reader",
+"multi": false
+},
+{
+"key": "text",
+"label": "Paste your writing",
+"hint": "",
+"ex": "I am writing to apply for the Program Coordinator position. I am a hard worker and a team player who is passionate about helping people. I have worked at Riverside Food Bank for three years, where I did many things including volunteers and events. I think I would be a great fit for your organization and I hope to hear from you soon.",
+"covers": "text",
+"multi": true
+},
+{
+"key": "facts",
+"label": "Facts you left out",
+"hint": "Numbers and results make writing stronger.",
+"ex": "I scheduled 60 volunteers a month and ran 4 events that raised $18,000.",
+"covers": "facts",
+"multi": true
+},
+{
+"key": "shape",
+"label": "What you want back",
+"hint": "",
+"ex": "My top 3 fixes, most important first. Then rewrite only my weakest sentence.",
+"covers": "shape",
+"multi": false
+}
+],
+"brief": [
+[
+"goal",
+"{goal}"
+],
+[
+"who_its_for",
+"{reader}"
+],
+[
+"context",
+"{text}\n\nFacts I left out: {facts}"
+],
+[
+"format",
+"{shape}"
+],
+[
+"rules",
+"Keep my voice. Don’t rewrite the whole thing. Don’t invent facts."
+]
+],
+"kit": null,
+"tools": [
+[
+"Claude",
+"Free",
+"Paste the brief into a new chat."
+],
+[
+"ChatGPT",
+"Free",
+"Same brief works."
+],
+[
+"Gemini",
+"Free",
+"Same brief works."
+]
+],
+"stuck": [
+[
+"It rewrote everything",
+"Say “Undo that. Only list fixes. Rewrite one sentence at most.”"
+],
+[
+"The praise is vague",
+"Say “Point to the exact sentence for every comment.”"
+]
+],
+"privacy": "Take out names, phone numbers and anything private before you paste.",
+"time": "5 min",
+"cost": "Free",
+"steps": [
+{
+"t": "Paste your brief",
+"d": "Open Claude, ChatGPT or Gemini. Paste the whole brief as your first message and send.",
+"ok": "You get the whole thing back in one answer."
+},
+{
+"t": "Make the fixes yourself",
+"d": "Change your writing one fix at a time. It stays yours.",
+"ok": "It still sounds like you."
+},
+{
+"t": "Check again",
+"d": "Paste the new version and send:",
+"p": "Here’s my new version. Is it better? One more fix, if any.",
+"ok": "Only small fixes left."
+}
+],
+"where": null,
+"proof": {
+"kitScore": 5.0,
+"plainScore": 3.0,
+"winner": "template",
+"reason": "The template answer gives exactly three prioritized fixes using the writer's real numbers and rewrites only the weakest sentence without inventing anything, while the plain answer gives five fixes plus extras, misses the real figures, uses placeholder numbers, and rewrites the whole letter.",
+"plainAsk": "Can you give me feedback on this?",
+"plainOut": "Your draft is clear and polite, but it's generic. Nothing in it would tell a hiring manager why you, specifically, should get the interview. Here's what I'd change.\n\n## What works\n- It's short and easy to read.\n- The tone is professional.\n- You name the role and your three years at Riverside Food Bank. That's your strongest asset, and it's already in there.\n\n## What to fix\n\n**1. Cut the claims everyone makes.**\n\"Hard worker,\" \"team player,\" and \"passionate about helping people\" appear in almost every application, so they don't set you apart. Show these qualities through what you did instead of stating them.\n\n**2. Replace \"many things\" with specifics.**\n\"I did many things including volunteers and events\" is the weakest line. It's vague, and \"did... volunteers\" doesn't read correctly. A coordinator role is about organizing people and logistics, so say exactly what you did:\n- How many volunteers did you recruit, schedule, or manage?\n- What events did you run, and how big were they?\n- What changed because of your work? Think more people served, a smoother process, or money or food raised.\n\nEven rough numbers help: \"coordinated 40+ weekly volunteers\" or \"ran 12 food drives that collected 8,000 lbs.\"\n\n**3. Connect your experience to this job.**\nLook at the posting and pick two or three of its main requirements. Then show that you've done them. Right now the letter could be sent to any organization.\n\n**4. Say why this organization.**\n\"A great fit for your organization\" is a claim with no support. One sentence on what draws you to them, such as their mission, a program, or their community, makes you stand out.\n\n**5. Make the closing more confident.**\n\"I hope to hear from you soon\" is passive. Try: \"I'd welcome the chance to talk about how I can support your programs. I can be reached at [email/phone].\"\n\n## Other small notes\n- Add a greeting (\"Dear [Name],\" or \"Dear Hiring Team,\") and a sign-off.\n- Open with something stronger than \"I am writing to apply for...\" The recruiter already knows that. Start with your best credential.\n- Aim for 3 short paragraphs: why you're a fit (with evidence), why this organization, and a closing.\n\n## Example rewrite\n(Fill in the brackets with your real details. Don't use my numbers unless they're true.)\n\n> Dear [Hiring Manager's Name],\n>\n> For the past three years at Riverside Food Bank, I've [recruited and scheduled about X volunteers each week] and [planned/run X events], including [specific event], which [result: people served, pounds collected, funds raised]. I'd like to bring that experience to the Program Coordinator role at [Organization].\n>\n> I was drawn to [Organization] because [specific reason: a program, mission, or community focus]. Your posting emphasizes [requirement 1] and [requirement 2]. At Riverside, I [concrete example that shows each].\n>\n> I'd welcome the chance to talk about how I can support your programs. Thank you for your time and consideration.\n>\n> Sincerely,\n> [Name]\n\nIf you share the job posting and a few details about what you did at the food bank, I can help you write a tailored version.",
+"kitOut": "## Your top 3 fixes, most important first\n\n**1. Put your numbers in. They are your strongest material, and the letter doesn't have them.**\n\"60 volunteers a month\" and \"4 events that raised $18,000\" are exactly what a hiring manager skimming 100 letters will remember. Right now the only evidence is \"I did many things.\" Move the numbers into the body, next to the job they prove: coordinating people and running events.\n\n**2. Replace the claims with proof.**\n\"Hard worker,\" \"team player,\" \"passionate about helping people,\" and \"great fit\" are what nearly every applicant writes, so none of them help you stand out. Don't say you're a team player. Show a moment where you coordinated 60 people. Cut each trait you can't back up with a fact.\n\n**3. Make the opening and the close specific.**\n\"I am writing to apply for the Program Coordinator position\" tells them what they already know. Start with your strongest fact instead. The close, \"I hope to hear from you soon,\" is passive. Ask for the interview and say what you'd bring, for example: \"I'd welcome a conversation about how I could bring the same organization to your programs.\" Also name the organization and one thing about its work. Your draft could go to any nonprofit. (I can't invent that detail for you, so add one real thing you admire about them.)\n\n## Your weakest sentence, rewritten\n\n**Original:**\n> I have worked at Riverside Food Bank for three years, where I did many things including volunteers and events.\n\n**Rewrite:**\n> For three years at Riverside Food Bank, I scheduled 60 volunteers a month and ran 4 events that raised $18,000.\n\nThis keeps your plain, direct voice. It uses only the facts you gave me, and it replaces \"many things\" with what you actually did.\n\nIf you want, send me the next draft and I'll check whether the \"hard worker\" and \"team player\" lines are gone.",
+"note": null
+},
+"lead": "Claude, ChatGPT or Gemini",
+"group": "jobs",
+"guide": [
+[
+"Be tough",
+"Be blunt. Tell me what a busy reader would skip."
+],
+[
+"Only grammar",
+"Only fix spelling and grammar. Change nothing else."
+],
+[
+"Read it as them",
+"Read it as [the reader] and tell me the one thing you’d remember."
+]
+],
+"out": {
+"text": "## Your top 3 fixes, most important first\n\n**1. Put your numbers in. They are your strongest material, and the letter doesn't have them.**\n\"60 volunteers a month\" and \"4 events that raised $18,000\" are exactly what a hiring manager skimming 100 letters will remember. Right now the only evidence is \"I did many things.\" Move the numbers into the body, next to the job they prove: coordinating people and running events.\n\n**2. Replace the claims with proof.**\n\"Hard worker,\" \"team player,\" \"passionate about helping people,\" and \"great fit\" are what nearly every applicant writes, so none of them help you stand out. Don't say you're a team player. Show a moment where you coordinated 60 people. Cut each trait you can't back up with a fact.\n\n**3. Make the opening and the close specific.**\n\"I am writing to apply for the Program Coordinator position\" tells them what they already know. Start with your strongest fact instead. The close, \"I hope to hear from you soon,\" is passive. Ask for the interview and say what you'd bring, for example: \"I'd welcome a conversation about how I could bring the same organization to your programs.\" Also name the organization and one thing about its work. Your draft could go to any nonprofit. (I can't invent that detail for you, so add one real thing you admire about them.)\n\n## Your weakest sentence, rewritten\n\n**Original:**\n> I have worked at Riverside Food Bank for three years, where I did many things including volunteers and events.\n\n**Rewrite:**\n> For three years at Riverside Food Bank, I scheduled 60 volunteers a month and ran 4 events that raised $18,000.\n\nThis keeps your plain, direct voice. It uses only the facts you gave me, and it replaces \"many things\" with what you actually did.\n\nIf you want, send me the next draft and I'll check whether the \"hard worker\" and \"team player\" lines are gone."
+},
+"sample": "Sample, made up for testing. The people and details are fictional.",
+"pdf": null
+},
+{
+"id": "research-brief",
+"name": "Research with sources",
+"icon": "search",
+"promise": "Get a short answer with sources you can check.",
+"covers": [
+[
+"question",
+"Your question"
+],
+[
+"decider",
+"Who decides"
+],
+[
+"known",
+"What you know"
+],
+[
+"fresh",
+"How recent"
+]
+],
+"fields": [
+{
+"key": "question",
+"label": "Your question",
+"hint": "One question. Specific beats broad.",
+"ex": "Which online scheduling tools work for a 12-person cleaning company?",
+"covers": "question",
+"multi": false
+},
+{
+"key": "decider",
+"label": "Who decides, and what they care about",
+"hint": "",
+"ex": "The owner. Cares about price per month and a phone app for staff.",
+"covers": "decider",
+"multi": false
+},
+{
+"key": "known",
+"label": "What you already know or tried",
+"hint": "So it doesn’t repeat it.",
+"ex": "We tried Google Calendar. Too messy for shift swaps.",
+"covers": "known",
+"multi": false
+},
+{
+"key": "months",
+"label": "Sources from the last how many months",
+"hint": "",
+"ex": "12",
+"covers": "fresh",
+"multi": false
+}
+],
+"brief": [
+[
+"goal",
+"{question}"
+],
+[
+"who_its_for",
+"{decider}"
+],
+[
+"context",
+"{known}"
+],
+[
+"format",
+"5 bullets, each with a source link and date. Then “what I couldn’t confirm”."
+],
+[
+"rules",
+"Only sources from the last {months} months. Say when sources disagree."
+]
+],
+"kit": null,
+"tools": [
+[
+"Claude",
+"Free",
+"Turn on web search, then paste the brief."
+],
+[
+"ChatGPT",
+"Free",
+"Search is on by default. Paste the brief."
+],
+[
+"Perplexity",
+"Free",
+"Built for answers with sources."
+]
+],
+"stuck": [
+[
+"It gave no links",
+"Turn on web search (or use Perplexity) and send the brief again."
+],
+[
+"A link is broken or old",
+"Say “That link doesn’t work. Find the official page instead.”"
+]
+],
+"privacy": "Don’t paste private business numbers. The question is enough.",
+"time": "10 min",
+"cost": "Free",
+"steps": [
+{
+"t": "Paste your brief",
+"d": "Open Claude, ChatGPT or Gemini. Paste the whole brief as your first message and send.",
+"ok": "You get the whole thing back in one answer."
+},
+{
+"t": "Open two links",
+"d": "Click 2 sources and check they say what the answer says.",
+"ok": "Both match."
+},
+{
+"t": "Check prices yourself",
+"d": "Prices change often. Look at each tool’s own pricing page before you decide.",
+"ok": "You saw today’s price."
+}
+],
+"where": null,
+"proof": null,
+"lead": "Claude, ChatGPT or Gemini",
+"group": "jobs",
+"guide": [
+[
+"Compare prices",
+"Add a table: tool, price per month for my team size, phone app yes or no."
+],
+[
+"Official sources first",
+"Prefer the companies’ own pages over review sites."
+],
+[
+"Go deeper",
+"Use Research mode and check at least 10 sources."
+]
+],
+"out": null,
+"sample": "Sample, made up for testing. The people and details are fictional.",
+"pdf": null
+},
+{
+"id": "learn-topic",
+"name": "Learn a topic fast",
+"icon": "book",
+"promise": "Learn enough to hold your own, in about 15 minutes.",
+"covers": [
+[
+"topic",
+"The topic"
+],
+[
+"why",
+"Why you need it"
+],
+[
+"know",
+"What you know"
+]
+],
+"fields": [
+{
+"key": "topic",
+"label": "What you want to learn",
+"hint": "",
+"ex": "cash-flow basics",
+"covers": "topic",
+"multi": false
+},
+{
+"key": "why",
+"label": "What you need to do with it",
+"hint": "This is how it picks what matters.",
+"ex": "talk to my accountant",
+"covers": "why",
+"multi": false
+},
+{
+"key": "know",
+"label": "What you already know",
+"hint": "",
+"ex": "I run a small Etsy shop. I know sales and costs, not much else.",
+"covers": "know",
+"multi": false
+}
+],
+"brief": [
+[
+"goal",
+"Teach me {topic} well enough to {why}."
+],
+[
+"who_its_for",
+"Me: {know}"
+],
+[
+"format",
+"5 key ideas in plain words, one everyday example each, then 3 quiz questions."
+],
+[
+"rules",
+"No jargon without a one-line definition. Tell me what to learn next."
+]
+],
+"kit": null,
+"tools": [
+[
+"Claude",
+"Free",
+"Paste the brief into a new chat."
+],
+[
+"ChatGPT",
+"Free",
+"Same brief works."
+],
+[
+"Gemini",
+"Free",
+"Same brief works."
+]
+],
+"stuck": [
+[
+"It’s too basic",
+"Say “I know that part. Skip to what most people get wrong.”"
+],
+[
+"Too many new words",
+"Say “Rewrite it for a 12-year-old.”"
+]
+],
+"privacy": "Take out names, phone numbers and anything private before you paste.",
+"time": "15 min",
+"cost": "Free",
+"steps": [
+{
+"t": "Paste your brief",
+"d": "Open Claude, ChatGPT or Gemini. Paste the whole brief as your first message and send.",
+"ok": "You get the whole thing back in one answer."
+},
+{
+"t": "Answer the quiz",
+"d": "Type your answers to the 3 questions and send them.",
+"ok": "It tells you what you got right."
+},
+{
+"t": "Go one level deeper",
+"d": "Send:",
+"p": "Explain idea 3 again with a different example. Then quiz me on it.",
+"ok": "You can explain it to a friend."
+}
+],
+"where": null,
+"proof": null,
+"lead": "Claude, ChatGPT or Gemini",
+"group": "jobs",
+"guide": [
+[
+"Quiz me properly",
+"Ask me one question at a time and wait for my answer."
+],
+[
+"Use my world",
+"Use examples from [your job or hobby]."
+],
+[
+"Something to keep",
+"End with a one-page cheat sheet I can print."
+]
+],
+"out": null,
+"sample": "Sample, made up for testing. The people and details are fictional.",
+"pdf": null
+},
+{
+"id": "clean-table",
+"name": "Clean up a list",
+"icon": "table",
+"promise": "Turn a messy list into a clean table.",
+"covers": [
+[
+"what",
+"The list"
+],
+[
+"list",
+"Your data"
+],
+[
+"cols",
+"Columns and order"
+]
+],
+"fields": [
+{
+"key": "what",
+"label": "What the list is",
+"hint": "",
+"ex": "our volunteer sign-up list",
+"covers": "what",
+"multi": false
+},
+{
+"key": "list",
+"label": "Paste the list",
+"hint": "From an email, a form, a sheet.",
+"ex": "Ana Ruiz, ana@example.com, Sat am\nana ruiz | ana@example.com | Saturday morning\nBen Cho, 520-555-0143, sun\nCarla M, carla@example.com, ?",
+"covers": "list",
+"multi": true
+},
+{
+"key": "cols",
+"label": "The columns you want, and the order",
+"hint": "",
+"ex": "Columns: name, email, phone, shift. Sort by shift.",
+"covers": "cols",
+"multi": false
+}
+],
+"brief": [
+[
+"goal",
+"Clean up {what}."
+],
+[
+"context",
+"{list}"
+],
+[
+"format",
+"{cols}"
+],
+[
+"rules",
+"Don’t guess missing values. Mark them “missing”. Remove exact duplicates and list every change you made."
+]
+],
+"kit": null,
+"tools": [
+[
+"Claude",
+"Free",
+"Paste the brief into a new chat."
+],
+[
+"ChatGPT",
+"Free",
+"Same brief works."
+],
+[
+"Gemini",
+"Free",
+"Same brief works."
+]
+],
+"stuck": [
+[
+"It filled in a blank",
+"Say “Undo that. Mark it missing.”"
+],
+[
+"It merged two different people",
+"Say “Only merge rows with the same email. List every merge.”"
+]
+],
+"privacy": "This list has people’s emails and phones. Use a made-up copy, or check you’re allowed to share it.",
+"time": "5 min",
+"cost": "Free",
+"steps": [
+{
+"t": "Paste your brief",
+"d": "Open Claude, ChatGPT or Gemini. Paste the whole brief as your first message and send.",
+"ok": "You get the whole thing back in one answer."
+},
+{
+"t": "Read the change list",
+"d": "Check every change it says it made. Undo any you don’t agree with.",
+"ok": "Nothing was lost."
+},
+{
+"t": "Put it in a sheet",
+"d": "Send this, then paste the result into Google Sheets or Excel:",
+"p": "Give me the table as CSV.",
+"ok": "Each value is in its own column."
+}
+],
+"where": null,
+"proof": null,
+"lead": "Claude, ChatGPT or Gemini",
+"group": "jobs",
+"guide": [
+[
+"For a spreadsheet",
+"Give it to me as CSV I can paste into Google Sheets."
+],
+[
+"Spot problems",
+"List rows that look wrong, like an email with no @."
+],
+[
+"Same thing next week",
+"Write this as instructions I can reuse next week."
+]
+],
+"out": null,
+"sample": "Sample, made up for testing. The people and details are fictional.",
+"pdf": null
+},
+{
+"id": "meal-plan",
+"name": "A week of dinners",
+"icon": "meal",
+"promise": "Plan 5 dinners from what you have, plus one shopping list.",
+"covers": [
+[
+"who",
+"Who’s eating"
+],
+[
+"have",
+"What you have"
+],
+[
+"time",
+"Time and budget"
+],
+[
+"avoid",
+"Must avoid"
+],
+[
+"shape",
+"Shape"
+]
+],
+"fields": [
+{
+"key": "people",
+"label": "Who’s eating",
+"hint": "Ages and picky eaters count.",
+"ex": "2 adults and a 7-year-old who won’t eat anything spicy.",
+"covers": "who",
+"multi": false
+},
+{
+"key": "have",
+"label": "What’s in your fridge and cupboard",
+"hint": "List it fast. Tap Talk and walk around the kitchen.",
+"ex": "chicken thighs, a bag of rice, eggs, frozen peas, half a cabbage, 2 cans of tomatoes, pasta, cheddar, onions, garlic",
+"covers": "have",
+"multi": true
+},
+{
+"key": "time",
+"label": "Time to cook on weeknights",
+"hint": "",
+"ex": "30 minutes",
+"covers": "time",
+"multi": false
+},
+{
+"key": "budget",
+"label": "Extra shopping budget",
+"hint": "",
+"ex": "$60",
+"covers": "time",
+"multi": false
+},
+{
+"key": "avoid",
+"label": "Foods to avoid",
+"hint": "Allergies, dislikes.",
+"ex": "No pork. Nothing spicy for the kid.",
+"covers": "avoid",
+"multi": false
+},
+{
+"key": "shape",
+"label": "How you want it",
+"hint": "",
+"ex": "A table: day, dinner, minutes, what it uses up. Then one shopping list grouped by aisle.",
+"covers": "shape",
+"multi": false
+}
+],
+"brief": [
+[
+"goal",
+"Plan 5 dinners (Monday to Friday) for this week."
+],
+[
+"who_its_for",
+"{people}"
+],
+[
+"context",
+"In my kitchen: {have}. Weeknights I have {time}. Extra shopping budget: {budget}."
+],
+[
+"format",
+"{shape}"
+],
+[
+"rules",
+"{avoid} Use what I have first. Only everyday grocery-store ingredients. Keep the shopping list short. Don’t guess prices."
+]
+],
+"kit": null,
+"tools": [
+[
+"Claude",
+"Free",
+"Paste the brief into a new chat."
+],
+[
+"ChatGPT",
+"Free",
+"Same brief works."
+],
+[
+"Gemini",
+"Free",
+"Same brief works."
+]
+],
+"stuck": [
+[
+"It used things I don’t have",
+"Say “Only use my list plus the shopping list. Nothing else.”"
+],
+[
+"It’s too fancy",
+"Say “Make them simpler: 6 ingredients or fewer.”"
+]
+],
+"privacy": "Nothing private here. Mention allergies so it plans around them.",
+"time": "10 min",
+"cost": "Free",
+"steps": [
+{
+"t": "Paste your brief",
+"d": "Open Claude, ChatGPT or Gemini. Paste the whole brief as your first message and send.",
+"ok": "You get the whole thing back in one answer."
+},
+{
+"t": "Swap what won’t work",
+"d": "Don’t like one? Send:",
+"p": "Swap Wednesday for something with eggs. Keep the rest.",
+"ok": "Every dinner is one you’ll cook."
+},
+{
+"t": "Take the list shopping",
+"d": "Copy the shopping list into your phone’s notes.",
+"ok": "You buy only what’s on it."
+}
+],
+"where": null,
+"proof": null,
+"lead": "Claude, ChatGPT or Gemini",
+"group": "make",
+"guide": [
+[
+"Lunch sorted too",
+"Make 2 of the dinners big enough for lunch the next day."
+],
+[
+"Faster weeknights",
+"Add a 1-hour Sunday prep list that makes the weeknights faster."
+],
+[
+"Kids help",
+"Mark one easy step each night that a kid can do."
+]
+],
+"out": null,
+"sample": "Sample, made up for testing. The people and details are fictional.",
+"pdf": null
+},
+{
+"id": "trip-plan",
+"name": "Plan a trip",
+"icon": "trip",
+"promise": "Get a day-by-day plan that fits your budget and pace.",
+"covers": [
+[
+"where",
+"Where and when"
+],
+[
+"who",
+"Who’s going"
+],
+[
+"likes",
+"What you like"
+],
+[
+"money",
+"Budget and stay"
+],
+[
+"shape",
+"Shape"
+]
+],
+"fields": [
+{
+"key": "where",
+"label": "Where you’re going",
+"hint": "",
+"ex": "Chicago",
+"covers": "where",
+"multi": false
+},
+{
+"key": "when",
+"label": "How long, and when",
+"hint": "",
+"ex": "3 days, Friday to Sunday in May",
+"covers": "where",
+"multi": false
+},
+{
+"key": "who",
+"label": "Who’s going",
+"hint": "Mention anything that sets the pace.",
+"ex": "Me and my mom (68). She can walk about an hour at a time.",
+"covers": "who",
+"multi": false
+},
+{
+"key": "likes",
+"label": "What you like, and what you don’t",
+"hint": "",
+"ex": "food, architecture, one museum, a park. Not nightlife.",
+"covers": "likes",
+"multi": true
+},
+{
+"key": "budget",
+"label": "Budget, not counting where you stay",
+"hint": "",
+"ex": "$600 total",
+"covers": "money",
+"multi": false
+},
+{
+"key": "stay",
+"label": "Where you’re staying, and how you’ll get around",
+"hint": "",
+"ex": "a hotel near the Loop, no car",
+"covers": "money",
+"multi": false
+},
+{
+"key": "shape",
+"label": "How you want the plan",
+"hint": "",
+"ex": "A table for each day: morning, afternoon, evening, with travel time between stops. Then a short packing list.",
+"covers": "shape",
+"multi": false
+}
+],
+"brief": [
+[
+"goal",
+"Plan {when} in {where}."
+],
+[
+"who_its_for",
+"{who}"
+],
+[
+"context",
+"We like: {likes} Budget: {budget}. We’re staying in {stay}."
+],
+[
+"format",
+"{shape}"
+],
+[
+"rules",
+"Keep the pace easy. Say when something needs tickets booked ahead. Don’t invent opening hours or prices: tell me to check them."
+]
+],
+"kit": null,
+"tools": [
+[
+"Claude",
+"Free",
+"Turn on web search, then paste the brief."
+],
+[
+"ChatGPT",
+"Free",
+"Search is on by default. Paste the brief."
+],
+[
+"Perplexity",
+"Free",
+"Built for answers with sources."
+]
+],
+"stuck": [
+[
+"It’s too packed",
+"Say “Two stops a day at most, with a sit-down break.”"
+],
+[
+"It made up a restaurant",
+"Ask for a link to each place. No link, skip it."
+]
+],
+"privacy": "Don’t paste booking numbers or passport details.",
+"time": "10 min",
+"cost": "Free",
+"steps": [
+{
+"t": "Paste your brief",
+"d": "Open Claude, ChatGPT or Gemini. Paste the whole brief as your first message and send.",
+"ok": "You get the whole thing back in one answer."
+},
+{
+"t": "Check hours and tickets",
+"d": "Open each place’s own website and check hours, prices and booking.",
+"ok": "Everything you need to book is booked."
+},
+{
+"t": "Save it offline",
+"d": "Copy the plan into your phone’s notes so you have it without signal."
+}
+],
+"where": null,
+"proof": null,
+"lead": "Claude, ChatGPT or Gemini",
+"group": "make",
+"guide": [
+[
+"Rainy days",
+"Add a rainy-day swap for each outdoor plan."
+],
+[
+"Spend less",
+"Show where to save $100 without missing the best part."
+],
+[
+"Less walking",
+"Group stops that are close together, so we don’t zigzag."
+]
+],
+"out": null,
+"sample": "Sample, made up for testing. The people and details are fictional.",
+"pdf": null
+},
+{
+"id": "job-apply",
+"name": "Apply for a job",
+"icon": "job",
+"promise": "Get a cover letter and résumé lines that match the job.",
+"covers": [
+[
+"job",
+"The job"
+],
+[
+"you",
+"Your real wins"
+],
+[
+"why",
+"Why you want it"
+],
+[
+"tone",
+"Tone and length"
+]
+],
+"fields": [
+{
+"key": "job",
+"label": "The job and where",
+"hint": "",
+"ex": "Program Coordinator at Green Table, a nonprofit that runs community kitchens",
+"covers": "job",
+"multi": false
+},
+{
+"key": "posting",
+"label": "Paste the job posting",
+"hint": "The whole thing. AI matches its words.",
+"ex": "We’re looking for a Program Coordinator to run our volunteer program across 3 community kitchens. You’ll recruit and schedule volunteers, plan monthly events, track results, and work with local partners. 2+ years in volunteer or event coordination. Strong organizer, clear writer, comfortable with spreadsheets.",
+"covers": "job",
+"multi": true
+},
+{
+"key": "wins",
+"label": "What you’ve done, with numbers",
+"hint": "Numbers beat adjectives.",
+"ex": "3 years at Riverside Food Bank: scheduled 60 volunteers a month, ran 4 events that raised $18,000, trained 12 new volunteer leads, kept the schedule in Google Sheets.",
+"covers": "you",
+"multi": true
+},
+{
+"key": "why",
+"label": "Why you want this job",
+"hint": "One true sentence.",
+"ex": "My grandmother ran a church kitchen, and feeding people is the work I like most.",
+"covers": "why",
+"multi": false
+},
+{
+"key": "tone",
+"label": "How you want to sound",
+"hint": "",
+"ex": "warm, plain and confident, not stiff",
+"covers": "tone",
+"multi": false
+},
+{
+"key": "length",
+"label": "What you need back",
+"hint": "",
+"ex": "A cover letter under 250 words. Then 4 résumé bullets.",
+"covers": "tone",
+"multi": false
+}
+],
+"brief": [
+[
+"goal",
+"Write a cover letter and résumé bullets for {job}."
+],
+[
+"who_its_for",
+"The hiring manager. The job posting:\n{posting}"
+],
+[
+"context",
+"My experience: {wins} Why I want it: {why}"
+],
+[
+"example",
+"Tone: {tone}"
+],
+[
+"format",
+"{length}"
+],
+[
+"rules",
+"Use only my real facts and numbers. Use the posting’s words where they’re true for me. No clichés like “team player” or “passionate”."
+]
+],
+"kit": null,
+"tools": [
+[
+"Claude",
+"Free",
+"Paste the brief into a new chat."
+],
+[
+"ChatGPT",
+"Free",
+"Same brief works."
+],
+[
+"Gemini",
+"Free",
+"Same brief works."
+]
+],
+"stuck": [
+[
+"It made me sound fake",
+"Say “Plainer. Shorter sentences. Use my own words from above.”"
+],
+[
+"It added skills I don’t have",
+"Say “Remove anything I didn’t tell you.”"
+]
+],
+"privacy": "Leave out your address, phone and references. Add them yourself at the end.",
+"time": "15 min",
+"cost": "Free",
+"steps": [
+{
+"t": "Paste your brief",
+"d": "Open Claude, ChatGPT or Gemini. Paste the whole brief as your first message and send.",
+"ok": "You get the whole thing back in one answer."
+},
+{
+"t": "Read it out loud",
+"d": "Change anything you wouldn’t say in an interview.",
+"ok": "Every sentence is true and sounds like you."
+},
+{
+"t": "Prep for the call",
+"d": "Send:",
+"p": "Give me the 5 questions they’ll most likely ask, and my best true answer to each.",
+"ok": "You have an answer for each question."
+}
+],
+"where": null,
+"proof": null,
+"lead": "Claude, ChatGPT or Gemini",
+"group": "make",
+"guide": [
+[
+"Interview prep",
+"Then give me the 5 questions they’ll most likely ask, with my best true answer."
+],
+[
+"For an online form",
+"Also give me a 3-sentence version for an application form."
+],
+[
+"Find the gaps",
+"Tell me which requirements in the posting I don’t show yet."
+]
+],
+"out": null,
+"sample": "Sample, made up for testing. The people and details are fictional.",
+"pdf": null
+},
+{
+"id": "event-plan",
+"name": "Plan an event",
+"icon": "party",
+"promise": "Get a party or event plan with a countdown, a schedule and a shopping list.",
+"covers": [
+[
+"what",
+"What, when, where"
+],
+[
+"guests",
+"Guests"
+],
+[
+"money",
+"Budget and help"
+],
+[
+"must",
+"Must-knows"
+]
+],
+"fields": [
+{
+"key": "what",
+"label": "What you’re planning",
+"hint": "",
+"ex": "my dad’s 70th birthday lunch",
+"covers": "what",
+"multi": false
+},
+{
+"key": "when",
+"label": "When",
+"hint": "",
+"ex": "Saturday, June 14, 12–3pm",
+"covers": "what",
+"multi": false
+},
+{
+"key": "where",
+"label": "Where",
+"hint": "",
+"ex": "our backyard, with the garage as a rain plan",
+"covers": "what",
+"multi": false
+},
+{
+"key": "guests",
+"label": "Who’s coming",
+"hint": "",
+"ex": "30 people, ages 5 to 90",
+"covers": "guests",
+"multi": false
+},
+{
+"key": "budget",
+"label": "Budget",
+"hint": "",
+"ex": "$500",
+"covers": "money",
+"multi": false
+},
+{
+"key": "help",
+"label": "Who helps with what",
+"hint": "",
+"ex": "My sister does the food. My brother does the music. I do everything else.",
+"covers": "money",
+"multi": true
+},
+{
+"key": "must",
+"label": "What everyone should know",
+"hint": "Likes, dislikes, needs.",
+"ex": "Dad hates surprises and speeches longer than 2 minutes. Two guests use wheelchairs.",
+"covers": "must",
+"multi": true
+}
+],
+"brief": [
+[
+"goal",
+"Plan {what}: {when}. Where: {where}."
+],
+[
+"who_its_for",
+"{guests}"
+],
+[
+"context",
+"Budget: {budget}. Who helps: {help}"
+],
+[
+"format",
+"1) A countdown to-do list by week, with who does what. 2) A schedule for the day. 3) A shopping list with rough costs."
+],
+[
+"rules",
+"{must} Stay under budget and mark costs as estimates."
+]
+],
+"kit": null,
+"tools": [
+[
+"Claude",
+"Free",
+"Paste the brief into a new chat."
+],
+[
+"ChatGPT",
+"Free",
+"Same brief works."
+],
+[
+"Gemini",
+"Free",
+"Same brief works."
+]
+],
+"stuck": [
+[
+"It’s over budget",
+"Say “Cut it to [budget]. Show what you removed.”"
+],
+[
+"It forgot someone’s needs",
+"Say “Check the plan against every line in my must-knows.”"
+]
+],
+"privacy": "Don’t paste guests’ phone numbers or addresses.",
+"time": "10 min",
+"cost": "Free",
+"steps": [
+{
+"t": "Paste your brief",
+"d": "Open Claude, ChatGPT or Gemini. Paste the whole brief as your first message and send.",
+"ok": "You get the whole thing back in one answer."
+},
+{
+"t": "Share the to-dos",
+"d": "Send each helper their part of the countdown.",
+"ok": "Everyone knows their job."
+},
+{
+"t": "Write the invitation",
+"d": "Send:",
+"p": "Write a short invitation for the family group chat: what, when, where, and what to bring.",
+"ok": "The invitation is ready to send."
+}
+],
+"where": null,
+"proof": null,
+"lead": "Claude, ChatGPT or Gemini",
+"group": "make",
+"guide": [
+[
+"Invitations",
+"Write a short invitation text for the family group chat."
+],
+[
+"Rain plan",
+"Add what changes if it rains."
+],
+[
+"Kids",
+"Add 2 easy things for the kids to do."
+]
+],
+"out": null,
+"sample": "Sample, made up for testing. The people and details are fictional.",
 "pdf": null
 }
 ]
