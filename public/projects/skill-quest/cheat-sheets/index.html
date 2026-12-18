@@ -191,6 +191,7 @@ pre.tpl .t{color:var(--accent);font-weight:700}
     var j = T.jobs[cur]; COPY.jb = j.blank; COPY.jf = j.filled;
     document.getElementById("job").innerHTML = '<div class="pair"><div class="pane"><p class="k">Fill in the [brackets]</p><pre class="tpl">' + hl(j.blank) + '</pre><div class="copyrow"><button class="copy" type="button" data-copy="jb">Copy template</button></div></div>' +
       '<div class="pane"><p class="k">Filled example</p><pre class="tpl">' + hl(j.filled) + '</pre><div class="copyrow"><button class="copy ghost" type="button" data-copy="jf">Copy example</button></div></div></div>' +
+      '<p><a class="btn ghost" href="' + (j.id === "reply-email" ? "reply-emails" : j.id) + '.html">Fill it in, step by step →</a></p>' +
       (j.result ? proof(j, false) : '<p class="small2">Not tested yet. ✓ marks the jobs with a blind before-and-after.</p>');
   }
   document.getElementById("jobtabs").onclick = function (e) { var b = e.target.closest("[data-j]"); if (!b) return; cur = +b.dataset.j; this.querySelectorAll("[data-j]").forEach(function (x) { x.setAttribute("aria-pressed", String(x === b)); }); job(); };
